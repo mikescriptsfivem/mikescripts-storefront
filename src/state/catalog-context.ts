@@ -14,7 +14,7 @@ export interface CatalogContextValue {
   error: TebexError | null
   /**
    * Set when Tebex could not be reached and the catalogue saved at build time is shown instead (ISO date).
-   * Prices may be out of date, and purchases go through the official Tebex store.
+   * Prices may be out of date, and checkout needs Tebex to be unblocked.
    */
   snapshotAt: string | null
   retry: () => void

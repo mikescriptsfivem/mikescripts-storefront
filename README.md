@@ -107,7 +107,7 @@ You never need to touch components for day-to-day changes. Everything lives in `
 
 | File | What it controls |
 | --- | --- |
-| `src/config/site.ts` | Links (Discord, store, docs, refund policy), FiveM server bar, recent-customer pop-up, hero text and image, featured products, featured release, storefront categories, About text, reviews, FAQ |
+| `src/config/site.ts` | Links (Discord, docs, refund policy), hero text, homepage panels (`departments`), spotlight product, subscription, storefront categories, reviews, FAQ |
 | `src/config/products.ts` | Extra product content Tebex doesn’t store: galleries, features, requirements, frameworks, changelog, docs links |
 | `src/config/media.ts` | Image manifest (all local artwork, by id) |
 | `src/config/showcase.ts` | Showcase page galleries |
@@ -122,7 +122,7 @@ Just create the package in Tebex. It appears in the catalogue, its category and 
 
 1. Add an entry to `src/config/products.ts` with a gallery, features or requirements.
 2. Pin it to the exact package with `tebex: { ident: 'pkg_…' }` (get the ident from `npm run tebex:packages`). Until it is pinned, the `match.name` pattern is used.
-3. To feature it on the homepage, add its `key` to `featuredProducts` or set it as `featuredRelease` in `site.ts`.
+3. Add its `key` to a category in `site.ts`. For a big release, set it as `spotlight` too.
 
 ### Replacing or adding images
 
@@ -146,14 +146,9 @@ Descriptions come straight from Tebex. Several of yours contain Markdown typed i
 - **MS_HwyWrk:** the Discord link text reads “[ Discord link]”.
 - Your listings use three different Discord invites (`nEzMzNUqnr`, `4FSwRc4v3S`, `bBbZk5HzPK`). All three are permanent and go to the MikeScripts server, so nothing is broken, but one invite everywhere is tidier.
 
-### FiveM server bar and recent customers
-
-- **Server bar:** `fivemServer` in `site.ts` shows `connect <address>` at the top of every page with **Copy** and **Connect** (launches FiveM) buttons. Add your `cfx.re/join/…` link as `joinUrl` if you have one; set `address: ''` to hide the bar.
-- **Recent customers:** `recentCustomers` shows real recent buyers (Cfx.re name and avatar) from the **Recent Payments** module in Tebex → Webstore → Sidebar, a few per visit. Tebex shares no product or time there, so none is shown. Set `enabled: false` to turn it off.
-
 ### When a visitor's browser can't reach Tebex
 
-Some setups block `headless.tebex.io` (VPNs, Edge “Strict” tracking prevention, security software). Every build saves the live catalogue as `catalog-snapshot.json`, so those visitors still see every product with a notice, and **Buy on Tebex** opens the product on your official store. The site switches back to live data as soon as Tebex is reachable.
+Some setups block `headless.tebex.io` (VPNs, Edge “Strict” tracking prevention, security software). Every build saves the live catalogue as `catalog-snapshot.json`, so those visitors still see every product with a notice, with steps to unblock Tebex. The site switches back to live data as soon as Tebex is reachable.
 
 ### Custom pages from Tebex
 

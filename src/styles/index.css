@@ -8,19 +8,19 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Barlow Condensed', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink-950: #08090b;
-  --color-ink-900: #0c0e11;
-  --color-ink-850: #111317;
-  --color-ink-800: #16191e;
-  --color-ink-700: #1f2329;
-  --color-ink-600: #2a2f37;
-  --color-ink-500: #3a414b;
+  --color-ink-950: #121315;
+  --color-ink-900: #17181b;
+  --color-ink-850: #1c1e21;
+  --color-ink-800: #212327;
+  --color-ink-700: #2b2e33;
+  --color-ink-600: #383c42;
+  --color-ink-500: #4b5058;
 
-  --color-mist-50: #f5f7fa;
-  --color-mist-200: #d3d8df;
-  --color-mist-300: #b4bbc5;
-  --color-mist-400: #9aa1ab;
-  --color-mist-500: #808893;
+  --color-mist-50: #f6f4ef;
+  --color-mist-200: #dbd8d1;
+  --color-mist-300: #c3c0b9;
+  --color-mist-400: #a8a6a0;
+  --color-mist-500: #918f8a;
 
   --color-accent-300: #fb923c;
   --color-accent-400: #f97316;
@@ -35,7 +35,6 @@
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.25s ease-out both;
   --animate-slide-in: slide-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-feature-progress: feature-progress 4s linear forwards;
 
   @keyframes fade-up {
     from {
@@ -63,14 +62,6 @@
       transform: none;
     }
   }
-  @keyframes feature-progress {
-    from {
-      width: 0%;
-    }
-    to {
-      width: 100%;
-    }
-  }
 }
 
 @layer base {
@@ -78,7 +69,7 @@
     background-color: var(--color-ink-950);
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 9rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -112,20 +103,27 @@
 }
 
 @layer components {
-  /* Scroll-triggered entrance used by <Reveal>. */
-  .reveal {
-    opacity: 0;
+  /* Cut bottom-right corner used on buttons, cards and pictures. */
+  .cut {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
   }
-  .reveal.is-visible {
-    animation: var(--animate-fade-up);
+  .cut:focus-visible {
+    outline-offset: -4px;
+    outline-color: #fff;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-    }
-    .reveal.is-visible {
-      animation: none;
-    }
+  .slant-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
+    z-index: 1;
+    margin-bottom: -4.5vw;
+    padding-bottom: 4.5vw;
+    position: relative;
+  }
+  .slant-both {
+    clip-path: polygon(0 4.5vw, 100% 0, 100% calc(100% - 4.5vw), 0 100%);
+    z-index: 1;
+    margin-block: -4.5vw;
+    padding-block: 4.5vw;
+    position: relative;
   }
 
   /* Rich text from Tebex descriptions and custom pages. */
@@ -249,4 +247,80 @@
     background: var(--color-ink-850);
     color: #fff;
   }
+}
+
+/* Homepage entrance animations and the display type (outside layers so they win over utilities). */
+@keyframes line-in {
+  0% {
+    transform: translate(-6%, 105%);
+  }
+}
+@keyframes panel-in {
+  0% {
+    transform: translate3d(calc(var(--from) * 26%), calc(var(--from) * -100%), 0);
+    opacity: 0;
+  }
+}
+@keyframes beacon {
+  0% {
+    transform: translate(-130%);
+  }
+  to {
+    transform: translate(130%);
+  }
+}
+@keyframes haul {
+  0% {
+    transform: translate(34%) rotate(3deg);
+  }
+}
+.hero-line {
+  margin-bottom: -0.12em;
+  padding: 0.04em 0.12em 0.08em 0;
+  display: block;
+  overflow: hidden;
+}
+.hero-line > span {
+  animation: line-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 90ms) backwards;
+  display: inline-block;
+}
+.hero-panel {
+  --from: 1;
+  animation: panel-in 0.76s cubic-bezier(0.16, 1, 0.3, 1) calc(0.22s + var(--i) * 95ms) backwards;
+}
+.hero-panel:nth-child(2n) {
+  --from: -1;
+}
+.hero-beacon {
+  mix-blend-mode: screen;
+  animation: beacon 0.7s ease-in-out calc(1.05s + var(--i) * 0.17s) both;
+  background: linear-gradient(105deg, transparent 30%, rgb(249 115 22 / 0.55), transparent 70%);
+  transform: translate(-130%);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .haul-in {
+      animation: linear both haul;
+      animation-timeline: view();
+      animation-range: entry cover 42%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :before,
+  :after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+.font-display {
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.92;
+}
+:root {
+  --cut: 14px;
 }

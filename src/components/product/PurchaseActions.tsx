@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { site } from '../../config/site'
 import type { Product } from '../../lib/catalog'
-import { tebexPackageUrl } from '../../lib/url'
 import { useBasket, type PurchaseIntent } from '../../state/basket-context'
 import { useCatalog } from '../../state/catalog-context'
-import { Button, LinkButton } from '../ui/Button'
-import { BasketIcon, CheckIcon, ExternalIcon } from '../ui/icons'
+import { Button } from '../ui/Button'
+import { DiscordButton } from '../ui/DiscordButton'
+import { BasketIcon, CheckIcon } from '../ui/icons'
 
 /**
  * Purchase buttons. Every action goes through the Tebex basket; nothing is ever marked as bought here.
@@ -18,14 +17,8 @@ export function PurchaseActions({ product, compact = false }: { product: Product
   if (!basket.enabled) return null
 
   if (product.requiresInput || snapshotAt) {
-    // The package asks for details only the Tebex store can collect, or Tebex's API is unreachable from this browser.
-    return (
-      <LinkButton to={tebexPackageUrl(site.links.store, product.id)} size={compact ? 'sm' : 'lg'} variant={compact ? 'secondary' : 'primary'}>
-        Buy on Tebex
-        <ExternalIcon size={16} />
-        <span className="sr-only">(opens the official store in a new tab)</span>
-      </LinkButton>
-    )
+    // The package asks for details this site can't collect, or Tebex can't be reached from this browser.
+    return compact ? null : <DiscordButton size="lg" />
   }
 
   const inBasket = basket.isInBasket(product.id)
@@ -43,13 +36,7 @@ export function PurchaseActions({ product, compact = false }: { product: Product
         In basket
       </Button>
     ) : (
-      <Button
-        size="sm"
-        loading={adding}
-        disabled={basket.isBusy}
-        onClick={() => run('basket')}
-        aria-label={`Add ${product.title} to basket`}
-      >
+      <Button size="sm" loading={adding} disabled={basket.isBusy} onClick={() => run('basket')} aria-label={`Add ${product.title} to basket`}>
         {adding ? null : <BasketIcon size={16} />}
         Add
       </Button>
@@ -59,7 +46,14 @@ export function PurchaseActions({ product, compact = false }: { product: Product
   if (inBasket) {
     return (
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button size="lg" className="w-full sm:w-auto sm:flex-1" loading={redirecting} loadingLabel="Redirecting to Tebex…" disabled={basket.isBusy} onClick={() => void basket.checkout()}>
+        <Button
+          size="lg"
+          className="w-full sm:w-auto sm:flex-1"
+          loading={redirecting}
+          loadingLabel="Redirecting to Tebex…"
+          disabled={basket.isBusy}
+          onClick={() => void basket.checkout()}
+        >
           Checkout
         </Button>
         <Button variant="secondary" size="lg" className="w-full sm:w-auto sm:flex-1" onClick={basket.openDrawer}>

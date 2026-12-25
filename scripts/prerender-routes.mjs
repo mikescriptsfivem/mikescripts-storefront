@@ -19,7 +19,7 @@ const DIST = path.resolve('dist')
 const SITE_NAME = 'MikeScripts'
 const DEFAULT_TITLE = `${SITE_NAME} | Premium FiveM Scripts`
 const DEFAULT_DESCRIPTION =
-  'Premium FiveM scripts and advanced systems, built for immersive gameplay and reliable server experiences.'
+  'FiveM scripts, working vehicles and walk-in buildings for serious roleplay servers: police, towing, fire, aviation and more.'
 
 const env = loadEnv('production', process.cwd(), 'VITE_')
 const siteUrl = (env.VITE_SITE_URL ?? '').trim().replace(/\/+$/, '')
@@ -27,8 +27,8 @@ const token = (env.VITE_TEBEX_PUBLIC_TOKEN ?? '').trim()
 
 /** Keep in sync with the routes in src/App.tsx. */
 const STATIC_ROUTES = [
-  { path: 'scripts', title: 'All scripts', description: 'Browse every MikeScripts FiveM script with live pricing from Tebex.' },
-  { path: 'categories', title: 'Categories', description: 'Browse MikeScripts FiveM scripts by category.' },
+  { path: 'scripts', title: 'Shop', description: 'Every MikeScripts script, vehicle and building for FiveM, with what each one needs to run.' },
+  { path: 'categories', title: 'Shop', description: 'Every MikeScripts script, vehicle and building for FiveM.' },
   { path: 'showcase', title: 'Showcase', description: 'Renders and screenshots of MikeScripts FiveM releases.' },
   { path: 'docs', title: 'Documentation', description: 'Installation guides for MikeScripts FiveM resources.' },
   { path: 'faq', title: 'FAQ', description: 'Answers about buying, downloading, installing and updating MikeScripts FiveM resources.' },

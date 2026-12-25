@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { ProductContent } from '../config/products'
 import { productContent } from '../config/products'
+import { guides } from '../content/docs'
 import { site } from '../config/site'
-import { buildCatalog, filterProducts, relatedProducts, resolveFeatured, shortProductName, sortProducts } from './catalog'
+import { buildCatalog, filterProducts, relatedProducts, shortProductName, sortProducts } from './catalog'
 import { slugify } from './slug'
 import { makeCategory, makePackage } from './test-fixtures'
 
@@ -12,8 +13,22 @@ const aviation = makeCategory({
   slug: 'aviation',
   order: 1,
   packages: [
-    makePackage({ id: 11, name: 'MS8000 | Ultra-Long-Range Business Jet', category: { id: 1, name: 'Aviation' }, total_price: 30, order: 2, created_at: '2026-09-25T00:00:00Z' }),
-    makePackage({ id: 12, name: 'MS_FlightSim', category: { id: 1, name: 'Aviation' }, total_price: 50, order: 1, created_at: '2026-06-01T00:00:00Z' }),
+    makePackage({
+      id: 11,
+      name: 'MS8000 | Ultra-Long-Range Business Jet',
+      category: { id: 1, name: 'Aviation' },
+      total_price: 30,
+      order: 2,
+      created_at: '2026-09-25T00:00:00Z',
+    }),
+    makePackage({
+      id: 12,
+      name: 'MS_FlightSim',
+      category: { id: 1, name: 'Aviation' },
+      total_price: 50,
+      order: 1,
+      created_at: '2026-06-01T00:00:00Z',
+    }),
     makePackage({ id: 13, name: 'MS-100 + MS-E Bundle', category: { id: 1, name: 'Aviation' }, total_price: 60, order: 3 }),
     makePackage({ id: 14, name: 'MS-100 Walk-in Airliner', category: { id: 1, name: 'Aviation' }, total_price: 20, order: 4 }),
   ],
@@ -128,7 +143,17 @@ describe('buildCatalog', () => {
     const withVideo = makeCategory({
       id: 7,
       name: 'Packages',
-      packages: [makePackage({ id: 71, name: 'Sim', category: { id: 7, name: 'Packages' }, media: [{ type: 'image', url: 'https://x/a.png' }, { type: 'video', url: 'https://youtu.be/EXTJy9Ej5Gk' }] })],
+      packages: [
+        makePackage({
+          id: 71,
+          name: 'Sim',
+          category: { id: 7, name: 'Packages' },
+          media: [
+            { type: 'image', url: 'https://x/a.png' },
+            { type: 'video', url: 'https://youtu.be/EXTJy9Ej5Gk' },
+          ],
+        }),
+      ],
     })
     expect(buildCatalog([withVideo], []).byId.get(71)?.videoUrl).toBe('https://youtu.be/EXTJy9Ej5Gk')
   })
@@ -150,8 +175,28 @@ describe('live configuration', () => {
 
   it('only references existing product keys from site.ts', () => {
     const keys = new Set(productContent.map((entry) => entry.key))
-    const referenced = [...site.featuredProducts, site.featuredRelease, ...site.about.pillars.map((pillar) => pillar.productKey), ...site.categories.flatMap((category) => category.products)]
+    const referenced = [
+      ...site.categories.flatMap((category) => category.products),
+      ...site.subscription.includes,
+      ...site.reviews.flatMap((review) => review.products ?? []),
+      site.spotlight.productKey,
+      site.subscription.productKey,
+    ]
     expect(referenced.filter((key) => !keys.has(key))).toEqual([])
+  })
+
+  it('gives every product a category and an install guide', () => {
+    const listed = new Set(site.categories.flatMap((category) => category.products))
+    const guideIds = new Set(guides.map((guide) => guide.id))
+    expect(productContent.filter((entry) => !listed.has(entry.key)).map((entry) => entry.key)).toEqual([])
+    expect(
+      productContent.filter((entry) => entry.key !== site.subscription.productKey && !guideIds.has(entry.docsGuide ?? '')).map((entry) => entry.key),
+    ).toEqual([])
+  })
+
+  it('opens an existing category from every homepage panel', () => {
+    const slugs = site.categories.map((category) => category.slug)
+    expect(site.departments.filter((item) => !slugs.includes(item.category))).toEqual([])
   })
 })
 
@@ -176,12 +221,7 @@ describe('sortProducts', () => {
   })
 })
 
-describe('featured and related', () => {
-  it('puts flagship keys first, skips unknown keys, then fills in order', () => {
-    const featured = resolveFeatured(catalog, ['jet', 'does-not-exist', 'sim'], 4)
-    expect(featured.map((p) => p.id)).toEqual([11, 12, 13, 14])
-  })
-
+describe('related', () => {
   it('relates products from the same category first', () => {
     expect(relatedProducts(catalog, catalog.byId.get(21)!, 2).map((p) => p.id)).toEqual([12, 11])
     expect(relatedProducts(catalog, catalog.byId.get(12)!, 3).map((p) => p.id)).toEqual([11, 13, 14])

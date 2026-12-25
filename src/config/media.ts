@@ -22,13 +22,19 @@ const GALLERY = [800, 1600] as const
 const HERO = [800, 1600, 2400] as const
 const render = (alt: string, widths: readonly number[] = GALLERY): MediaAsset => ({ alt, widths, width: 2560, height: 1440 })
 
+const store = (alt: string): MediaAsset => ({ alt, widths: [1280], width: 1280, height: 720 })
+
 export const media = {
-  // Homepage hero. A wrecker still — not an aircraft.
-  'hero/wrecker': {
-    alt: 'HwyWrk heavy rotator wrecker on a night highway',
-    file: 'media/hero/wrecker.jpg',
-    width: 2560,
-    height: 1440,
+  // Homepage panels and spotlight (in-game stills)
+  'store/police-heli': store('MS Helipol police helicopter with its spotlight on'),
+  'store/wrecker': store('MS HwyWrk rotator wrecker at work'),
+  'store/tower-night': store('LSIA control tower at night'),
+  'store/rollback-loading': store('MS Rollback winching a car onto its lowered bed'),
+  'store/flightsim-skydivers': {
+    alt: 'Skydivers jumping from a plane during an MS FlightSim mission',
+    file: 'media/store/flightsim-skydivers.webp',
+    width: 705,
+    height: 798,
   },
 
   // MS8000 (MikeScripts release gallery)

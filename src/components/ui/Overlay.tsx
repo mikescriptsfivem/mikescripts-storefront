@@ -30,7 +30,7 @@ export function Drawer({ open, onClose, title, children, footer }: OverlayProps)
         className="absolute inset-y-0 right-0 flex w-full max-w-md animate-slide-in flex-col border-l border-ink-700 bg-ink-900 shadow-2xl shadow-black focus:outline-none"
       >
         <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-ink-700 px-6">
-          <h2 id={titleId} className="font-display text-2xl font-semibold uppercase tracking-wide text-white">
+          <h2 id={titleId} className="font-display text-2xl text-white">
             {title}
           </h2>
           <button
@@ -69,7 +69,7 @@ export function Modal({ open, onClose, title, children, footer }: OverlayProps) 
         className="relative w-full max-w-md animate-fade-up rounded-lg border border-ink-600 bg-ink-900 shadow-2xl shadow-black focus:outline-none"
       >
         <div className="flex items-start justify-between gap-4 border-b border-ink-700 px-6 py-5">
-          <h2 id={titleId} className="font-display text-2xl font-semibold uppercase tracking-wide text-white">
+          <h2 id={titleId} className="font-display text-2xl text-white">
             {title}
           </h2>
           <button

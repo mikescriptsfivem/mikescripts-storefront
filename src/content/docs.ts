@@ -67,7 +67,10 @@ export const guides: DocGuide[] = [
               'Restart the server and check the server console and the F8 console for errors.',
             ],
           },
-          { type: 'p', text: 'Each script’s guide below lists its exact folder names, dependencies and commands.' },
+          {
+            type: 'p',
+            text: 'Each script’s guide below lists its exact folder names, dependencies and commands.',
+          },
         ],
       },
       {
@@ -83,27 +86,36 @@ export const guides: DocGuide[] = [
   },
   {
     id: 'ms-flightsim',
-    title: 'All-In-One Flight Simulator',
+    title: 'MS FlightSim',
     summary: 'Aviation career for ESX Legacy, QBox and QBCore: requirements, setup and editable files.',
     productKey: 'ms-flightsim',
     sections: [
       {
         heading: 'Requirements',
         blocks: [
-          { type: 'list', items: ['`oxmysql`', '`ox_lib`', '`ox_inventory`', 'One of `qbx_core`, `qb-core` or `es_extended`'] },
-          { type: 'p', text: 'Optional, detected automatically: `ox_target`, `PolyZone`, `qbx_vehiclekeys` / `qb-vehiclekeys`.' },
+          {
+            type: 'list',
+            items: ['`oxmysql`', '`ox_lib`', '`ox_inventory`', 'One of `qbx_core`, `qb-core` or `es_extended`'],
+          },
+          {
+            type: 'p',
+            text: 'Optional, detected automatically: `ox_target`, `PolyZone`, `qbx_vehiclekeys` / `qb-vehiclekeys`.',
+          },
         ],
       },
       {
         heading: 'Installation',
         blocks: [
-          { type: 'p', text: 'Takes about 5–10 minutes. The full step-by-step guide is in the `README.md` bundled with the resource.' },
+          {
+            type: 'p',
+            text: 'Takes about 5–10 minutes. The full step-by-step guide is in the `README.md` bundled with the resource.',
+          },
           {
             type: 'list',
             ordered: true,
             items: [
-              'Drop the resource folder into your `resources` folder.',
-              'Add an `ensure` line for it to `server.cfg`, after your framework.',
+              'Put every folder from the download into your `resources` folder. Keep the folder names.',
+              'Add the `ensure` lines below to `server.cfg`, after your framework.',
               'Import the SQL file once. Later updates migrate the database automatically on resource start.',
               'Add the `pilot` job and the `pilot_tablet` item to your framework.',
               'Restart the server.',
@@ -116,10 +128,40 @@ export const guides: DocGuide[] = [
         blocks: [
           {
             type: 'p',
-            text: 'The package also includes the [MS-100 walk-in airliner](/docs/ms100) and the [MS-E ground support fleet](/docs/mse-fleet). Both need OneSync. Start them before the flight simulator:',
+            text: 'The package also includes the [MS-100 walk-in airliner](/docs/ms100), the [MS-E ground support fleet](/docs/mse-fleet), pilot uniforms and [VDGS docking screens](/docs/ms-vdgs). The aircraft and the fleet need OneSync. Start everything before the flight simulator, in this order:',
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure MS_FlightSim_MSE\nensure ms100\nensure MS_FlightSim' },
-          { type: 'p', text: 'Keep the folder names `ms100` and `MS_FlightSim_MSE`: the flight simulator finds them by name.' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: `ensure ms100
+ensure MS_FlightSim_MSE
+ensure MS_FlightSim_LSIA
+ensure ms_vdgs
+ensure ms_pilot_uniforms
+ensure MS_FlightSim`,
+          },
+          {
+            type: 'p',
+            text: '`ms_pilot_uniforms` must start before `MS_FlightSim`, or the uniforms cannot be put on.',
+          },
+        ],
+      },
+      {
+        heading: 'Updating',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Replace the resource folders and keep your own `config_overrides.lua`. New database columns are added on the first start. Coming from 4.x, add the `ms_vdgs` and `ms_pilot_uniforms` lines above.',
+          },
+        ],
+      },
+      {
+        heading: 'Holiday contracts',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Three holiday contracts appear from December 1 to January 6 on the server’s date. Set `Config.HolidayContracts` to `on` to keep them all year, or `off` to hide them.',
+          },
         ],
       },
       {
@@ -135,7 +177,10 @@ export const guides: DocGuide[] = [
               'Replaceable aircraft, tablet, cockpit, airport, map, landing-zone and sound assets',
             ],
           },
-          { type: 'p', text: 'Core flight logic, server-authoritative code and avionics maths are escrow-protected.' },
+          {
+            type: 'p',
+            text: 'Core flight logic, server-authoritative code and avionics maths are escrow-protected.',
+          },
         ],
       },
       {
@@ -174,9 +219,14 @@ export const guides: DocGuide[] = [
           {
             type: 'code',
             label: 'server.cfg',
-            code: 'ensure ms_aircraft_core\nensure ms8000\nadd_ace group.admin ms8000.test allow',
+            code: `ensure ms_aircraft_core
+ensure ms8000
+add_ace group.admin ms8000.test allow`,
           },
-          { type: 'p', text: 'Spawn the model `ms8000` with any garage or vehicle spawner. `/ms8000help` lists the player commands.' },
+          {
+            type: 'p',
+            text: 'Spawn the model `ms8000` with any garage or vehicle spawner. `/ms8000help` lists the player commands.',
+          },
         ],
       },
       {
@@ -211,14 +261,17 @@ export const guides: DocGuide[] = [
   },
   {
     id: 'ms-hwywrk',
-    title: 'MS_HwyWrk Heavy Rotator Wrecker',
+    title: 'MS HwyWrk',
     summary: 'Heavy rotator tow truck. OneSync, no framework required.',
     productKey: 'ms-hwywrk',
     sections: [
       {
         heading: 'Requirements',
         blocks: [
-          { type: 'list', items: ['A FiveM server with OneSync', 'No framework required. ESX, QBCore or Qbox are only needed for job permissions.'] },
+          {
+            type: 'list',
+            items: ['A FiveM server with OneSync', 'No framework required. ESX, QBCore or Qbox are only needed for job permissions.'],
+          },
         ],
       },
       {
@@ -234,7 +287,11 @@ export const guides: DocGuide[] = [
               'Spawn `ms_hwywrk` from your garage or admin menu (for example `/car ms_hwywrk` on ESX).',
             ],
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure MS_HwyWrk' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure MS_HwyWrk',
+          },
         ],
       },
       {
@@ -253,7 +310,10 @@ export const guides: DocGuide[] = [
               ['Backspace', 'Exit the panel'],
             ],
           },
-          { type: 'p', text: 'Players can change G, Q and E in their FiveM key bindings.' },
+          {
+            type: 'p',
+            text: 'Players can change G, Q and E in their FiveM key bindings.',
+          },
         ],
       },
       {
@@ -268,8 +328,142 @@ export const guides: DocGuide[] = [
     ],
   },
   {
+    id: 'ms-rollback',
+    title: 'MS Rollback Tow Truck',
+    summary: 'Tilt and slide flatbed tow truck. OneSync, no framework required.',
+    productKey: 'ms-rollback',
+    sections: [
+      {
+        heading: 'Requirements',
+        blocks: [
+          {
+            type: 'list',
+            items: ['A FiveM server with OneSync enabled', 'No framework required. ESX, QBCore or Qbox are only needed for the job lock.'],
+          },
+        ],
+      },
+      {
+        heading: 'Installation',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Put the `ms_rollback` folder in your `resources` folder.',
+              'Add `ensure ms_rollback` to your `server.cfg`.',
+              'Restart the whole server the first time, not just the resource, so the bed parts load.',
+              'Spawn `ms_rollback` from your garage or admin menu.',
+            ],
+          },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure ms_rollback',
+          },
+        ],
+      },
+      {
+        heading: 'Loading a car',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Park in front of the car, get out and go to the lever box on either side of the truck.',
+              'Tilt the bed and slide it down.',
+              'Take the winch hook, walk it to the car and attach it, then winch the car up the deck.',
+              'Strap the car. The bed will not move until every car on it is strapped.',
+              'Bring the bed back and drive off.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'The keys are shown on screen while you work, and players can change them in FiveM’s Key Bindings.',
+          },
+        ],
+      },
+      {
+        heading: 'Controls',
+        blocks: [
+          {
+            type: 'table',
+            head: ['Where', 'Key', 'Action'],
+            rows: [
+              ['At a lever box', 'G', 'Take or leave the controls'],
+              ['At the controls', 'W / S', 'Bed up / down'],
+              ['At the controls', 'A / D', 'Slide the deck forward / back'],
+              ['At the controls', 'Q / E', 'Winch in / out'],
+              ['At the controls', 'H', 'Deck work lights'],
+              ['On foot', 'E', 'Take or attach the hook; strap or release a car on the deck'],
+              ['Driver seat', 'Q', 'Roof beacons on / off'],
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Liveries',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Plain paint plus five company wraps: Benny’s, LS Customs, Hayes, Casey’s and SADOT. `livery_template.png` shows where to paint your own.',
+          },
+        ],
+      },
+      {
+        heading: 'Beacons flash wrong?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The beacons use siren setting `163`. If another vehicle on your server uses the same number, change it in both `data/carcols.meta` and `data/carvariations.meta`.',
+          },
+        ],
+      },
+      {
+        heading: 'Customisation',
+        blocks: [
+          {
+            type: 'p',
+            text: '`config.lua` is open: keys, bed and winch speeds, tilt and slide limits, permissions, operating range, on-screen text and the props on the deck. The job lock defaults to `mechanic` and `tow`, on duty only.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ms-vdgs',
+    title: 'MS VDGS Docking Screens',
+    summary: 'Gate docking guidance screens. Standalone.',
+    productKey: 'ms-vdgs',
+    sections: [
+      {
+        heading: 'Installation',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: ['Put the `ms_vdgs` folder in your `resources` folder.', 'Add `ensure ms_vdgs` to your `server.cfg`.', 'Restart the server.'],
+          },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure ms_vdgs',
+          },
+        ],
+      },
+      {
+        heading: 'Adding stands',
+        blocks: [
+          {
+            type: 'p',
+            text: 'It ships with 21 stands at LSIA and 8 at Fort Zancudo. Add your own with `/vdgs_here`, on a pole or a wall, or at runtime with `exports.ms_vdgs:AddStand`.',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'ms-helipol',
-    title: 'MS_Helipol Police Helicopter System',
+    title: 'MS Helipol',
     summary: 'Police helicopter camera, target lock, spotlight and rappel for ESX, QBCore, Qbox or standalone.',
     productKey: 'ms-helipol',
     sections: [
@@ -304,7 +498,11 @@ export const guides: DocGuide[] = [
               'Run `refresh; ensure MS_Helipol` in the live console, or restart the server.',
             ],
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure MS_Helipol' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure MS_Helipol',
+          },
         ],
       },
       {
@@ -323,34 +521,52 @@ export const guides: DocGuide[] = [
               ['Q', 'Rappel (rear seats)'],
             ],
           },
-          { type: 'p', text: 'All keys are rebindable by each player from the FiveM pause menu.' },
+          {
+            type: 'p',
+            text: 'All keys are rebindable by each player from the FiveM pause menu.',
+          },
         ],
       },
       {
         heading: 'Configuration',
         blocks: [
-          { type: 'p', text: 'Every value in `config.lua` is commented inline. The main settings:' },
+          {
+            type: 'p',
+            text: 'Every value in `config.lua` is commented inline. The main settings:',
+          },
           {
             type: 'code',
             label: 'config.lua',
-            code: "Config.Framework = 'auto'   -- esx | qb | qbox | standalone | auto\nConfig.Jobs = { ['police'] = true, ['sheriff'] = true, ['state'] = true, ['swat'] = true }\nConfig.MinGrade = { Camera = 0, Rappel = 1, Spotlight = 0 }\nConfig.Seats = { Camera = { 0, 1, 2 }, Spotlight = { -1, 0 }, Rappel = { 1, 2 } }",
+            code: `Config.Framework = 'auto'   -- esx | qb | qbox | standalone | auto
+Config.Jobs = { ['police'] = true, ['sheriff'] = true, ['state'] = true, ['swat'] = true }
+Config.MinGrade = { Camera = 0, Rappel = 1, Spotlight = 0 }
+Config.Seats = { Camera = { 0, 1, 2 }, Spotlight = { -1, 0 }, Rappel = { 1, 2 } }`,
           },
-          { type: 'p', text: 'Licence: single server (per Cfx.re key).' },
+          {
+            type: 'p',
+            text: 'Licence: single server (per Cfx.re key).',
+          },
         ],
       },
     ],
   },
   {
     id: 'ms-fire',
-    title: 'MS_Fire Advanced Fire System',
+    title: 'MS Fire',
     summary: 'Fire alarm panels, strobes, sprinklers and inspections for ESX, QBCore and Qbox.',
     productKey: 'ms-fire',
     sections: [
       {
         heading: 'Dependencies',
         blocks: [
-          { type: 'list', items: ['`oxmysql`', '`ox_target`', 'One of `es_extended`, `qb-core` or `qbx_core`'] },
-          { type: 'p', text: 'Recommended: `ox_inventory` (detected automatically).' },
+          {
+            type: 'list',
+            items: ['`oxmysql`', '`ox_target`', 'One of `es_extended`, `qb-core` or `qbx_core`'],
+          },
+          {
+            type: 'p',
+            text: 'Recommended: `ox_inventory` (detected automatically).',
+          },
         ],
       },
       {
@@ -367,7 +583,13 @@ export const guides: DocGuide[] = [
               'In game, run `/firesetup`: draw a zone, place a panel, detector, pull station and sprinkler, then wire the zone.',
             ],
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure oxmysql\nensure ox_target\nensure MS_Fire' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: `ensure oxmysql
+ensure ox_target
+ensure MS_Fire`,
+          },
         ],
       },
       {
@@ -402,7 +624,11 @@ export const guides: DocGuide[] = [
             ordered: true,
             items: ['Put the `ms_atc` folder in your `resources` folder.', 'Add `ensure ms_atc` to your `server.cfg`.', 'Restart the server.'],
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure ms_atc' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure ms_atc',
+          },
           {
             type: 'p',
             text: 'The lift between the lobby and the upper level is built in: press E inside the car. Its two stops are set in `config.lua`, which stays open.',
@@ -416,7 +642,7 @@ export const guides: DocGuide[] = [
             type: 'list',
             items: [
               'Furniture and fixtures are base-game props, so there are no dependencies.',
-              'The ATC radar console shown on the desks in the previews is part of MS_FlightSim, sold separately. The tower ships with empty desks.',
+              'The ATC radar console shown on the desks in the previews is part of MS FlightSim, sold separately. The tower ships with empty desks.',
             ],
           },
         ],
@@ -425,15 +651,22 @@ export const guides: DocGuide[] = [
   },
   {
     id: 'ms-balloon',
-    title: 'Hot Air Balloon (ms_balloon)',
+    title: 'MS Balloon',
     summary: 'Free, standalone hot air balloon.',
     productKey: 'ms-balloon',
     sections: [
       {
         heading: 'Installation',
         blocks: [
-          { type: 'p', text: 'Drop `ms_balloon` into your `resources` folder and add `ensure ms_balloon` to your `server.cfg`.' },
-          { type: 'code', label: 'server.cfg', code: 'ensure ms_balloon' },
+          {
+            type: 'p',
+            text: 'Drop `ms_balloon` into your `resources` folder and add `ensure ms_balloon` to your `server.cfg`.',
+          },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure ms_balloon',
+          },
         ],
       },
     ],
@@ -441,7 +674,7 @@ export const guides: DocGuide[] = [
   {
     id: 'ms100',
     title: 'MS-100',
-    summary: 'Walk-in airliner included with All-In-One Flight Simulator: install, spawning and commands.',
+    summary: 'Walk-in airliner included with MS FlightSim: install, spawning and commands.',
     productKey: 'ms-flightsim',
     sections: [
       {
@@ -452,12 +685,17 @@ export const guides: DocGuide[] = [
             ordered: true,
             items: [
               'Put the `ms100` folder in your `resources` folder. Keep the folder name `ms100`.',
-              'Add `ensure ms100` to `server.cfg`. If you use MS_FlightSim, ensure `ms100` before it.',
+              'Add `ensure ms100` to `server.cfg`. If you use MS FlightSim, ensure `ms100` before it.',
               'OneSync must be enabled.',
               'Admin commands (spawn, remove, service) need the ACE line below.',
             ],
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure ms100\nadd_ace group.admin ms100.test allow' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: `ensure ms100
+add_ace group.admin ms100.test allow`,
+          },
         ],
       },
       {
@@ -500,7 +738,7 @@ export const guides: DocGuide[] = [
   {
     id: 'mse-fleet',
     title: 'MS-E Ground Support Fleet',
-    summary: 'Eleven airport service units included with All-In-One Flight Simulator.',
+    summary: 'Eleven airport service units included with MS FlightSim.',
     productKey: 'ms-flightsim',
     sections: [
       {
@@ -510,13 +748,17 @@ export const guides: DocGuide[] = [
             type: 'list',
             ordered: true,
             items: [
-              'Put the `MS_FlightSim_MSE` folder in your `resources` folder and keep the folder name: MS_FlightSim finds the fleet by it.',
-              'Add `ensure MS_FlightSim_MSE` to `server.cfg`. If you use MS_FlightSim, ensure the fleet before it.',
+              'Put the `MS_FlightSim_MSE` folder in your `resources` folder and keep the folder name: MS FlightSim finds the fleet by it.',
+              'Add `ensure MS_FlightSim_MSE` to `server.cfg`. If you use MS FlightSim, ensure the fleet before it.',
               'OneSync must be enabled. Game build 2699 or newer is recommended for the electric drive sound.',
               'Do not also run the old separate `mse_*` / `egs_bl40_fivem_resource` resources or `mse_airport_lights`: they duplicate the same models.',
             ],
           },
-          { type: 'code', label: 'server.cfg', code: 'ensure MS_FlightSim_MSE' },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: 'ensure MS_FlightSim_MSE',
+          },
           {
             type: 'p',
             text: 'No framework is required. If QBox, QBCore or ESX is running, the bridge detects it automatically for fuel and vehicle keys (`bridge/client.lua`, not encrypted).',

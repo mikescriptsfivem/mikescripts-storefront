@@ -1,4 +1,5 @@
 import type { ProductContent } from '../config/products'
+import type { Framework } from './frameworks'
 import { summaryFromHtml } from './html'
 import { slugify, uniqueSlugs } from './slug'
 import type { TebexCategory, TebexPackage, TebexPackageMedia } from './tebex/types'
@@ -171,7 +172,10 @@ export function buildCatalog(rawCategories: TebexCategory[], contents: ProductCo
     const groupOf = new Map<string, number>()
     storeCategories.forEach((group, index) => group.products.forEach((ref) => groupOf.has(ref) || groupOf.set(ref, index)))
     const groupIndex = (entry: Entry) => groupOf.get(entry.content?.key ?? '') ?? groupOf.get(entry.pkg.ident) ?? storeCategories.length
-    entries = entries.map((entry, order) => ({ entry, order })).sort((a, b) => groupIndex(a.entry) - groupIndex(b.entry) || a.order - b.order).map(({ entry }) => entry)
+    entries = entries
+      .map((entry, order) => ({ entry, order }))
+      .sort((a, b) => groupIndex(a.entry) - groupIndex(b.entry) || a.order - b.order)
+      .map(({ entry }) => entry)
     const groups = [...storeCategories, { name: 'Other scripts', slug: 'other', products: [] }]
     for (const entry of entries) {
       const index = groupIndex(entry)
@@ -335,23 +339,30 @@ export function sortProducts(products: Product[], sort: SortKey): Product[] {
   }
 }
 
-/** Flagship products first (by content key), then other live products in display order. */
-export function resolveFeatured(catalog: Catalog, keys: readonly string[], count: number): Product[] {
-  const picked: Product[] = []
-  for (const key of keys) {
-    const product = catalog.byContentKey.get(key)
-    if (product && !picked.includes(product)) picked.push(product)
-  }
-  for (const product of catalog.products) {
-    if (picked.length >= count) break
-    if (!picked.includes(product)) picked.push(product)
-  }
-  return picked.slice(0, count)
-}
-
 /** Products from the same category first, then others, excluding the current product. */
 export function relatedProducts(catalog: Catalog, product: Product, count = 3): Product[] {
   const sameCategory = catalog.products.filter((item) => item.ident !== product.ident && item.categoryId === product.categoryId)
   const others = catalog.products.filter((item) => item.ident !== product.ident && item.categoryId !== product.categoryId)
   return [...sameCategory, ...others].slice(0, count)
+}
+
+const NEW_FOR_DAYS = 30
+
+export function isNew(product: Product, now = Date.now()): boolean {
+  const age = now - Date.parse(product.createdAt)
+  return age >= 0 && age < NEW_FOR_DAYS * 24 * 60 * 60 * 1000
+}
+
+export function worksOnFramework(product: Product, framework: Framework): boolean {
+  return product.content?.worksOn?.includes(framework) ?? false
+}
+
+/** Products that run on the visitor's framework first; otherwise the same order. */
+export function fittingFirst(products: Product[], framework: Framework): Product[] {
+  return [...products].sort((a, b) => Number(worksOnFramework(b, framework)) - Number(worksOnFramework(a, framework)))
+}
+
+/** Live products for a list of content keys, in that order. */
+export function productsByKey(catalog: Catalog, keys: readonly string[]): Product[] {
+  return keys.flatMap((key) => catalog.byContentKey.get(key) ?? [])
 }

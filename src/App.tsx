@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import { env } from './config/env'
 import CatalogPage from './pages/CatalogPage'
@@ -7,10 +7,10 @@ import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import { BasketProvider } from './state/BasketProvider'
 import { CatalogProvider } from './state/CatalogProvider'
+import { ServerProvider } from './state/ServerProvider'
 
 // Less-visited pages load on demand to keep the first page light.
 const ProductPage = lazy(() => import('./pages/ProductPage'))
-const CategoriesPage = lazy(() => import('./pages/CategoriesPage'))
 const ShowcasePage = lazy(() => import('./pages/ShowcasePage'))
 const DocsPage = lazy(() => import('./pages/DocsPage'))
 const FaqPage = lazy(() => import('./pages/FaqPage'))
@@ -30,7 +30,7 @@ const router = createBrowserRouter(
         { index: true, element: <HomePage /> },
         { path: 'scripts', element: <CatalogPage /> },
         { path: 'scripts/:slug', element: <ProductPage /> },
-        { path: 'categories', element: <CategoriesPage /> },
+        { path: 'categories', element: <Navigate to="/scripts" replace /> },
         { path: 'showcase', element: <ShowcasePage /> },
         { path: 'docs', element: <DocsPage /> },
         { path: 'docs/:guideId', element: <DocsPage /> },
@@ -48,9 +48,11 @@ const router = createBrowserRouter(
 export default function App() {
   return (
     <CatalogProvider>
-      <BasketProvider>
-        <RouterProvider router={router} />
-      </BasketProvider>
+      <ServerProvider>
+        <BasketProvider>
+          <RouterProvider router={router} />
+        </BasketProvider>
+      </ServerProvider>
     </CatalogProvider>
   )
 }

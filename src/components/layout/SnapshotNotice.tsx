@@ -22,7 +22,7 @@ export function SnapshotNotice() {
           <InfoIcon size={16} className="mt-0.5 shrink-0 text-amber-300 sm:mt-0" />
           <span>
             <strong className="font-semibold text-amber-50">Your browser is blocking Tebex</strong>, so checkout here is unavailable and this is the
-            catalogue saved on {formatSnapshotDate(snapshotAt)}. Buying opens the official Tebex store.
+            catalogue saved on {formatSnapshotDate(snapshotAt)}. Unblock Tebex to buy.
           </span>
         </p>
         <div className="flex shrink-0 gap-4 pl-7 sm:pl-0">

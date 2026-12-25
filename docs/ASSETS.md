@@ -7,7 +7,7 @@ Every image the site ships, where it came from, and what is still missing. Image
 | File | Source |
 | --- | --- |
 | `public/brand/logo-mark.png`, `logo-mark-256.png` | Mike’s orange MS monogram (transparent PNG, shown with `object-contain`) |
-| `public/media/hero/wrecker.jpg` | HwyWrk wrecker still used as the homepage hero background |
+| `public/media/store/*` | In-game stills for the homepage panels, spotlight and product pages |
 | `public/brand/favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Same logo on the site background colour |
 | `public/brand/og-image.jpg` (1200×630 share image) | MS8000 studio hero render + logo |
 
@@ -49,4 +49,4 @@ Package images uploaded to Tebex are loaded live from Tebex and are not stored h
 'flightsim/cockpit': { alt: 'MS_FlightSim cockpit HUD', widths: [800, 1600], width: 2560, height: 1440 },
 ```
 
-Then reference the id from `products.ts` (`gallery`, `heroImage`), `showcase.ts` or `site.ts` (`hero.image`, `about.image`). Use 16:9 images at least 1600 px wide and always write a short, descriptive `alt` text.
+Then reference the id from `products.ts` (`gallery`, `heroImage`), `showcase.ts` or `site.ts` (`departments`, `spotlight.image`). Use 16:9 images at least 1600 px wide and always write a short, descriptive `alt` text.

@@ -3,9 +3,11 @@ import { Notice } from '../components/ui/feedback'
 import { CheckIcon, ExternalIcon } from '../components/ui/icons'
 import { Container, PageHeader } from '../components/ui/layout'
 import { site } from '../config/site'
+import { guides } from '../content/docs'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { formatPrice } from '../lib/format'
 import { useBasket } from '../state/basket-context'
+import { useCatalog } from '../state/catalog-context'
 
 /**
  * Tebex returns customers here after payment (complete_url).
@@ -14,17 +16,20 @@ import { useBasket } from '../state/basket-context'
 export default function CheckoutCompletePage() {
   const basket = useBasket()
   usePageMeta('Order status')
-  const completed = basket.completedBasket
-
+  const { catalog } = useCatalog()
+  const order = basket.completedBasket
+  const purchasedGuides = (order?.packages ?? []).flatMap(
+    (item) => guides.find((guide) => guide.id === catalog?.byId.get(item.id)?.content?.docsGuide) ?? [],
+  )
   return (
     <>
-      <PageHeader eyebrow="Checkout" title={completed ? 'Thank you for your order' : 'Order status'} />
+      <PageHeader title={order ? 'Thank you for your order' : 'Order status'} />
       <Container className="py-12 sm:py-16">
         {basket.phase === 'restoring' ? (
           <p role="status" className="text-mist-400">
             Checking your order with Tebex…
           </p>
-        ) : completed ? (
+        ) : order ? (
           <div className="max-w-2xl">
             <div role="status" className="flex gap-4 rounded-lg border border-success-400/30 bg-success-400/[0.06] p-6">
               <CheckIcon size={24} className="mt-0.5 shrink-0 text-success-400" />
@@ -32,10 +37,10 @@ export default function CheckoutCompletePage() {
                 <p className="font-semibold text-white">Tebex has confirmed your payment.</p>
                 <p className="mt-2 text-sm leading-relaxed text-mist-400">
                   A receipt has been sent by Tebex. Your scripts are granted to the Cfx.re account you logged in with
-                  {completed.username ? (
+                  {order.username ? (
                     <>
                       {' '}
-                      (<span className="text-mist-200">{completed.username}</span>)
+                      (<span className="text-mist-200">{order.username}</span>)
                     </>
                   ) : null}
                   .
@@ -43,21 +48,35 @@ export default function CheckoutCompletePage() {
               </div>
             </div>
             <ul className="mt-8 divide-y divide-ink-700 rounded-lg border border-ink-700 bg-ink-900">
-              {completed.packages.map((item) => (
+              {order.packages.map((item) => (
                 <li key={item.id} className="flex justify-between gap-4 px-6 py-4 text-sm">
                   <span className="text-white">{item.name}</span>
-                  <span className="tabular-nums text-mist-400">{formatPrice(item.in_basket?.price ?? 0, completed.currency)}</span>
+                  <span className="tabular-nums text-mist-400">{formatPrice(item.in_basket?.price ?? 0, order.currency)}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <h2 className="mt-12 font-display text-2xl text-mist-50">What to do now</h2>
+            <ol className="mt-5 list-decimal space-y-3 pl-5 leading-relaxed text-mist-300 marker:text-accent-400">
+              <li>Open the Cfx.re Portal and log in with the same account.</li>
+              <li>Find your purchase under granted assets and download it.</li>
+              <li>Follow the install guide for what you bought.</li>
+            </ol>
+            <div className="mt-7 flex flex-wrap gap-3">
               <LinkButton to={site.links.cfxPortal}>
-                Download from the Cfx.re Portal
+                Open the Cfx.re Portal
                 <ExternalIcon size={16} />
               </LinkButton>
-              <LinkButton to="/docs/getting-started" variant="secondary">
-                Installation guide
-              </LinkButton>
+              {purchasedGuides.map((item) => (
+                <LinkButton key={item.id} to={`/docs/${item.id}`} variant="secondary">
+                  {item.title}
+                  {' guide'}
+                </LinkButton>
+              ))}
+              {purchasedGuides.length === 0 ? (
+                <LinkButton to="/docs" variant="secondary">
+                  Install guides
+                </LinkButton>
+              ) : null}
             </div>
           </div>
         ) : (
@@ -74,8 +93,8 @@ export default function CheckoutCompletePage() {
             }
           >
             <p>
-              If you finished paying, Tebex emails your receipt and your scripts appear in the Cfx.re Portal under the account you logged in with. It can take a
-              moment for a payment to be confirmed.
+              If you finished paying, Tebex emails your receipt and your scripts appear in the Cfx.re Portal under the account you logged in with. It
+              can take a moment for a payment to be confirmed.
             </p>
           </Notice>
         )}

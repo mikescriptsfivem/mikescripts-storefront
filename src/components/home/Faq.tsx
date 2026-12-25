@@ -1,9 +1,7 @@
 import { site } from '../../config/site'
-import { Container, SectionHeading } from '../ui/layout'
 import { ChevronDownIcon } from '../ui/icons'
 import { RichText } from '../ui/RichText'
 
-/** FAQ accordion built on native <details>, so it works with keyboard and screen readers out of the box. */
 export function FaqList() {
   return (
     <div className="divide-y divide-ink-700 border-y border-ink-700">
@@ -23,18 +21,5 @@ export function FaqList() {
         </details>
       ))}
     </div>
-  )
-}
-
-export function Faq() {
-  return (
-    <section aria-labelledby="faq-heading" className="py-24 sm:py-32">
-      <Container className="grid items-start gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-40">
-          <SectionHeading id="faq-heading" eyebrow="FAQ" title="Questions & answers" description="Buying, downloading, installing and updating MikeScripts resources." />
-        </div>
-        <FaqList />
-      </Container>
-    </section>
   )
 }

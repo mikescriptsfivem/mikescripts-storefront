@@ -1,3 +1,4 @@
+import { EVERYTHING, FRAMEWORK_ONLY, type Framework } from '../lib/frameworks'
 import type { MediaId } from './media'
 
 /**
@@ -36,6 +37,12 @@ export interface ProductContent {
   slug?: string
   /** Display name for cards and headings. Defaults to the Tebex name without tags like "[ESX, QBOX]" or "| …". */
   shortName?: string
+  /** What it is, in a few words ("Heavy rotator wrecker"). */
+  kind?: string
+  /** Server frameworks it runs on. Drives the "What does your server run?" picker. */
+  worksOn?: Framework[]
+  /** What the buyer can change in the open files. */
+  editable?: string[]
   /** One-line pitch shown under the product name. */
   tagline?: string
   /** Short card description. Defaults to the first paragraph of the Tebex description. */
@@ -50,9 +57,6 @@ export interface ProductContent {
   highlights?: string[]
   features?: { title: string; items: string[] }[]
   requirements?: { required: string[]; optional?: string[] }
-  frameworks?: string[]
-  /** Compact compatibility labels. */
-  compatibility?: string[]
   /** Id of a guide in src/content/docs.ts. */
   docsGuide?: string
   /** External documentation URL. */
@@ -63,20 +67,70 @@ export interface ProductContent {
 }
 
 export const productContent: ProductContent[] = [
-  // ------------------------------------------------------------------ Live on Tebex (pinned by ident)
-  // Details below are taken from each package's live Tebex description.
   {
     key: 'ms-flightsim',
-    tebex: { ident: 'pkg_3248219_7324328' },
+    worksOn: FRAMEWORK_ONLY,
+    editable: [
+      'Aircraft list, prices, rent terms, locations, jobs and fees',
+      'The framework bridge, for custom forks',
+      'Translations (English and French included)',
+      'HUD colours, panels, sounds and volume',
+      'Aircraft, tablet and airport images',
+    ],
+    tebex: {
+      ident: 'pkg_3248219_7324328',
+    },
     slug: 'ms-flightsim',
-    tagline: 'Turn flying into a full roleplay career. One drop-in resource, zero glue scripts.',
+    shortName: 'MS FlightSim',
+    kind: 'Flight career and ATC system',
+    tagline: 'Turn flying into a full roleplay career, from first lesson to airline captain.',
+    summary:
+      'A career map with ranks and 42 mission types, aircraft ownership, cockpit instruments and player-run air traffic control in one resource.',
+    highlights: [
+      'Train for two base licences and six specialist ratings, each with a practical exam',
+      '42 mission types on one career map: cargo, charter, medevac, wildfire, heavy lift, coastal patrol, skydiver drops and more',
+      'Pilot uniforms by rank and LED docking screens at the gates, both included',
+      'Bring a co-pilot: shared instructions, shared map and split pay',
+      'Run the air traffic control tower with real players',
+      'Buy, rent, paint, insure and store aircraft',
+    ],
     requirements: {
       required: ['oxmysql', 'ox_lib', 'ox_inventory', 'One of: qbx_core, qb-core or es_extended', 'OneSync (for the included MS-100 and MS-E fleet)'],
       optional: ['ox_target', 'PolyZone', 'qbx_vehiclekeys or qb-vehiclekeys', 'Game build 2699 or newer (MS-E electric drive sound)'],
     },
-    frameworks: ['ESX Legacy', 'QBox', 'QBCore'],
-    compatibility: ['ESX Legacy · QBox · QBCore', 'Includes MS-100 + MS-E fleet', 'English & French', 'Editable config and bridge'],
+    gallery: ['store/flightsim-skydivers', 'ms100/apron-aerial', 'ms100/front34', 'ms100/cabin', 'mse/lineup-apron'],
     docsGuide: 'ms-flightsim',
+    changelog: [
+      {
+        version: '5.2.0',
+        date: 'December 2026',
+        notes: [
+          'New contracts: Coastal Patrol, Skydiver Drop and Rural Clinic Supply.',
+          'Holiday contracts until January 6: Santa’s Gift Run, Hospital Toy Drive and Christmas Tree Airlift.',
+          'Pilot uniforms by rank and VDGS docking screens are now included.',
+          'Career badges now count every contract.',
+        ],
+      },
+      {
+        version: '5.1.0',
+        notes: [
+          'Drop anchor with any aircraft floating on water (K).',
+          'Island contracts now work on every server.',
+          'PAPI lights cost about 75% less while flying.',
+          'Contracts that can’t run on your server are shown locked, with the reason.',
+        ],
+      },
+      {
+        version: '5.0.0',
+        notes: [
+          'Career map with contracts, live routes and every rating in one place.',
+          '19 new contracts.',
+          'Co-pilot checklists with a crew bonus.',
+          'Minimum-altitude sectors built from the GTA V map.',
+          'G1000 second screen on a tablet or phone.',
+        ],
+      },
+    ],
     includes: [
       {
         title: 'MS-100 walk-in airliner',
@@ -104,15 +158,26 @@ export const productContent: ProductContent[] = [
         docsGuide: 'mse-fleet',
         showcase: 'mse',
       },
+      {
+        title: 'Pilot uniforms',
+        summary: 'Airline uniforms by rank, worn from the pilot tablet.',
+        highlights: ['Custom uniforms for male pilots', 'Base-game shirt and blazer outfits for female pilots'],
+      },
+      { title: 'VDGS docking screens', summary: 'LED screens that guide aircraft onto the LSIA and Fort Zancudo stands.', docsGuide: 'ms-vdgs' },
     ],
   },
   {
     key: 'ms8000',
-    tebex: { ident: 'pkg_3248219_7696768' },
+    worksOn: EVERYTHING,
+    editable: ['Everything in `config.lua`'],
+    tebex: {
+      ident: 'pkg_3248219_7696768',
+    },
     slug: 'ms8000',
+    shortName: 'MS8000',
+    kind: 'Walk-in business jet',
     tagline: 'A full-size private jet you can actually walk through, even in the air.',
-    summary:
-      'Ultra-long-range luxury business jet with a fully walkable cabin, six luxury liveries and a printed glass cockpit. Standalone.',
+    summary: 'Ultra-long-range luxury business jet with a fully walkable cabin, seven liveries and a printed glass cockpit. Standalone.',
     heroImage: 'ms8000/studio-hero',
     gallery: [
       'ms8000/studio-hero',
@@ -134,9 +199,9 @@ export const productContent: ProductContent[] = [
       'Club, conference and dining, entertainment lounge and a private master suite',
       'Sit anywhere with F: crew seats, club chairs, a divan, a lounge chair and the suite bed',
       'Animated airstair door, baggage door, emergency hatch and gear doors',
-      'Six luxury full-body liveries with high-detail paint and panel lines',
+      'Six luxury full-body liveries, plus a Paint livery that takes any colour from your paint menu',
       'Eight cabin lighting modes with a starlight headliner',
-      'Landing lights follow MS_FlightSim’s light switches when it runs',
+      'Landing lights follow MS FlightSim’s light switches when it runs',
     ],
     features: [
       {
@@ -146,7 +211,7 @@ export const productContent: ProductContent[] = [
           'Four-pane wraparound windshield, drooped nose and blended winglets',
           'Board on foot: press E at the main door (or use ox_target) and walk up the airstair',
           'Nav, strobe, beacon, logo and inspection lights; H cycles taxi and landing beams',
-          '6 liveries: Midnight Sapphire, Onyx & Gold, Emerald, Bordeaux, Champagne and Graphite & Platinum',
+          '7 liveries: Midnight Sapphire, Onyx & Gold, Emerald, Bordeaux, Champagne, Graphite & Platinum, and Paint in any colour',
         ],
       },
       {
@@ -162,7 +227,7 @@ export const productContent: ProductContent[] = [
         title: 'Cockpit and integrations',
         items: [
           'Detailed flight deck with yokes, pedestal, overhead panel and printed glass-cockpit displays',
-          'Optional MS_FlightSim support: landing lights follow its cockpit light switches',
+          'Optional MS FlightSim support: landing lights follow its cockpit light switches',
           'Built-in service points for the MikeScripts MS-E ground fleet',
         ],
       },
@@ -178,74 +243,197 @@ export const productContent: ProductContent[] = [
     ],
     requirements: {
       required: ['ms_aircraft_core (included with your purchase)'],
-      optional: ['ox_target (open and close the doors from the target menu)', 'MS_FlightSim (landing light sync)'],
+      optional: ['ox_target (open and close the doors from the target menu)', 'MS FlightSim (landing light sync)'],
     },
-    frameworks: ['Standalone (no framework required)'],
-    compatibility: ['Standalone', 'ms_aircraft_core included', 'Open config.lua', 'Cfx Asset Escrow'],
     docsGuide: 'ms8000',
+    changelog: [{ version: '1.7.0', date: 'December 2026', notes: ['New Paint livery: colour the whole jet from your paint menu.'] }],
   },
   {
     key: 'ms-hwywrk',
-    tebex: { ident: 'pkg_3248219_7692812' },
+    worksOn: EVERYTHING,
+    editable: [
+      'Keys, speeds, cable lengths, lights, sounds and permissions',
+      'Every on-screen text (English and French included)',
+      'Liveries: plain paint with a livery layer and UV guide',
+    ],
+    tebex: {
+      ident: 'pkg_3248219_7692812',
+    },
     slug: 'ms-hwywrk',
-    shortName: 'MS_HwyWrk Heavy Rotator Wrecker',
-    tagline: 'A heavy rotator tow truck with working boom, winches, wheel-lift and scene lighting.',
-    heroImage: 'hero/wrecker',
+    shortName: 'MS HwyWrk',
+    kind: 'Heavy rotator wrecker',
+    tagline: 'A heavy recovery truck your players operate lever by lever.',
+    summary: 'Turn and extend the boom, carry the winch hooks to a wreck, lift it, tow it and light up the scene.',
+    highlights: [
+      'Boom that rotates 360°, raises and extends in two stages',
+      'Three winches with hooks you carry to the wreck by hand',
+      'Wheel-lift that locks a vehicle and tows it like a trailer',
+      'Outriggers that lift the truck off its wheels, and are needed before a heavy lift',
+      'Amber lightbar, beacons, work lights and scene lights, with no siren',
+    ],
+    heroImage: 'store/wrecker',
     requirements: {
       required: ['FiveM server with OneSync'],
       optional: ['ESX, QBCore or Qbox (only for job permissions)'],
     },
-    frameworks: ['Standalone', 'ESX, QBCore or Qbox for job permissions'],
-    compatibility: ['No framework required', 'OneSync', 'English & French', 'Open config.lua'],
     docsGuide: 'ms-hwywrk',
   },
   {
+    key: 'ms-rollback',
+    worksOn: EVERYTHING,
+    editable: [
+      'Keys, bed and winch speeds, tilt and slide limits',
+      'Permissions, operating range and every on-screen text',
+      'The props on the deck and where they sit',
+    ],
+    tebex: {
+      ident: 'pkg_3248219_7889485',
+    },
+    slug: 'ms-rollback',
+    shortName: 'MS Rollback',
+    kind: 'Tilt and slide tow truck',
+    tagline: 'Tilt the bed, walk the winch cable to the car, strap it down and drive off.',
+    summary: 'A working rollback tow truck: the bed tilts and slides, you walk the winch cable to the car, and you strap it down. Standalone.',
+    highlights: [
+      'Bed that tilts and slides, worked from lever boxes on both sides',
+      'Winch hook you carry by hand; the cable pays out as you walk and pulls the car up the deck',
+      'Strapped cars ride with the truck, and the bed won’t move until every car is strapped',
+      'Solid deck you can stand and drive on while it is lowered',
+      'Five GTA company wraps (Benny’s, LS Customs, Hayes, Casey’s, SADOT) plus plain paint, and a template for your own',
+      'Rotating amber beacons, deck work lights, side markers and tail lamps',
+      'Opening hood: the whole nose tilts forward',
+    ],
+    requirements: {
+      required: ['FiveM server with OneSync', 'A full server restart after the first install, so the bed parts load'],
+      optional: ['ESX, QBCore or Qbox (only for the job lock)'],
+    },
+    docsGuide: 'ms-rollback',
+    changelog: [
+      {
+        version: '1.1.0',
+        date: 'December 2026',
+        notes: [
+          'Opening hood.',
+          'Five company liveries, plus a template to make your own.',
+          'Roof beacons now rotate properly.',
+          'New on-screen key list that other scripts can’t hide.',
+          'Siren setting changed to 163 to avoid clashes with other vehicles.',
+        ],
+      },
+    ],
+  },
+  {
     key: 'ms-helipol',
-    tebex: { ident: 'pkg_3248219_7426329' },
+    heroImage: 'store/police-heli',
+    worksOn: EVERYTHING,
+    editable: ['Every setting in `config.lua`, each one commented', 'Keys: each player can rebind them'],
+    tebex: {
+      ident: 'pkg_3248219_7426329',
+    },
     slug: 'ms-helipol',
-    tagline: 'Police air support: stabilised camera, target lock, synced spotlight and rappel.',
+    shortName: 'MS Helipol',
+    kind: 'Police helicopter system',
+    tagline: 'Give your police an air unit that can find, follow and drop in.',
+    summary: 'A stabilised camera with target lock, a spotlight everyone sees, plate reading and rappel for police helicopters.',
+    highlights: [
+      'Stabilised camera that locks onto a target and follows it',
+      'Spotlight synced to every player on the ground',
+      'Plate reader from the air',
+      'Rappel down from the helicopter',
+    ],
     requirements: {
       required: [],
       optional: ['ox_lib (notifications and keymaps)', 'OneSync Infinity (recommended for spotlight broadcast)'],
     },
-    frameworks: ['ESX Legacy 1.10+', 'QBCore', 'Qbox', 'Standalone (ace permission)'],
-    compatibility: ['ESX · QBCore · Qbox · Standalone', 'Rebindable keys', 'Free lifetime updates'],
     docsGuide: 'ms-helipol',
   },
   {
     key: 'ms-fire',
-    tebex: { ident: 'pkg_3248219_7437723' },
+    worksOn: FRAMEWORK_ONLY,
+    editable: ['Config, framework bridge and interface files', 'Firefighter job names', 'Language (English and French included)'],
+    tebex: {
+      ident: 'pkg_3248219_7437723',
+    },
     slug: 'ms-fire',
-    tagline: 'Fire alarm panels, synced strobes, sprinklers and firefighter inspections.',
+    shortName: 'MS Fire',
+    kind: 'Fire alarm and inspection system',
+    tagline: 'Buildings that raise the alarm, and firefighters with a reason to visit.',
+    summary: 'Fire alarm panels, pull stations, synced strobes, working sprinklers and building inspections for your fire department.',
+    highlights: [
+      'Fire alarm control panel for each building',
+      'Pull stations and strobes that flash in sync',
+      'Working sprinklers',
+      'Inspections with due dates and GPS for firefighters',
+    ],
     requirements: {
       required: ['oxmysql', 'ox_target', 'One of: es_extended, qb-core or qbx_core'],
       optional: ['ox_inventory (recommended)'],
     },
-    frameworks: ['ESX Legacy', 'QBCore', 'Qbox'],
-    compatibility: ['ESX · QBCore · Qbox', 'English & French', 'Open config, bridge and NUI'],
     docsGuide: 'ms-fire',
   },
   {
     key: 'ms-atc-tower',
-    tebex: { ident: 'pkg_3248219_7729073' },
+    heroImage: 'store/tower-night',
+    worksOn: EVERYTHING,
+    editable: ['The lift stops, in `config.lua`'],
+    tebex: {
+      ident: 'pkg_3248219_7729073',
+    },
     slug: 'ms-atc-tower',
-    tagline: 'A walk-in air traffic control tower for Los Santos International.',
-    requirements: { required: ['No dependencies (base-game props)'] },
-    compatibility: ['MLO · 3 rooms', '2.9 MB streamed', 'Open config.lua'],
+    shortName: 'MS ATC Tower',
+    kind: 'Walk-in control tower for LSIA',
+    tagline: 'A control tower at LSIA your controllers can walk into and work from.',
+    summary: 'Lobby, working lift and a glazed cab overlooking runway 12R. Free.',
+    highlights: [
+      'Lobby, upper landing and control cab',
+      'Working lift: press E inside the car',
+      'Made with base-game props, so there is nothing else to install',
+    ],
+    requirements: {
+      required: ['No dependencies (base-game props)'],
+    },
     docsGuide: 'ms-atc-tower',
   },
   {
     key: 'ms-balloon',
-    tebex: { ident: 'pkg_3248219_7703463' },
+    worksOn: EVERYTHING,
+    tebex: {
+      ident: 'pkg_3248219_7703463',
+    },
     slug: 'ms-balloon',
-    shortName: 'Hot Air Balloon',
-    tagline: 'A free, fully usable hot air balloon for FiveM.',
-    frameworks: ['Standalone'],
+    shortName: 'MS Balloon',
+    kind: 'Flyable hot air balloon',
+    tagline: 'A hot air balloon your players can really fly. Free.',
+    summary: 'Burn to climb, vent to come down and drift on the wind, with room for a pilot and three passengers.',
+    highlights: ['Burner lift, venting and wind at three heights', 'Room for a pilot and three passengers', 'Eight liveries'],
     docsGuide: 'ms-balloon',
   },
   {
+    key: 'ms-vdgs',
+    worksOn: EVERYTHING,
+    editable: ['Stands: add your own in game or from another script'],
+    match: {
+      name: /(?<![a-z0-9])ms[ _-]?vdgs(?![a-z0-9])/i,
+      exclude: /bundle/i,
+    },
+    slug: 'ms-vdgs',
+    shortName: 'MS VDGS',
+    kind: 'Airport docking screens',
+    tagline: 'Gate docking screens that guide any aircraft onto its stand.',
+    requirements: {
+      required: ['No framework, database or server script needed'],
+    },
+    docsGuide: 'ms-vdgs',
+  },
+  {
     key: 'subscription',
-    tebex: { ident: 'pkg_3248219_7472845' },
+    tebex: {
+      ident: 'pkg_3248219_7472845',
+    },
     slug: 'all-scripts-subscription',
+    shortName: 'MS All Access',
+    kind: 'Monthly subscription',
+    tagline: 'The MikeScripts catalogue for one monthly price.',
+    highlights: ['Every script listed on this package', 'New releases as they are added to it', 'Yours to use for as long as you are subscribed'],
   },
 ]

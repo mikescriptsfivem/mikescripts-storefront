@@ -34,21 +34,12 @@ export function ProductGallery({ product }: { product: Product }) {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const closeLightbox = useCallback(() => setLightbox(null), [])
   const current = images[active] ?? images[0]
-
-  if (!current) {
-    return (
-      <div className="aspect-[16/9] overflow-hidden rounded-lg border border-ink-700">
-        <ImageFallback label={product.name} />
-      </div>
-    )
-  }
-
-  return (
+  return current ? (
     <div>
       <button
         type="button"
         onClick={() => setLightbox(active)}
-        className="group relative block aspect-[16/9] w-full overflow-hidden rounded-lg border border-ink-700 bg-ink-850"
+        className="group relative block aspect-[16/9] w-full overflow-hidden bg-ink-850"
         aria-label={`View image ${active + 1} of ${images.length} full screen`}
       >
         <img
@@ -63,24 +54,33 @@ export function ProductGallery({ product }: { product: Product }) {
           <ExpandIcon size={18} />
         </span>
       </button>
-
       {images.length > 1 ? (
         <ul className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6" aria-label="Product images">
           {images.slice(0, THUMBNAILS).map((image, index) => {
             const hidden = images.length - THUMBNAILS
-            const isMoreTile = index === THUMBNAILS - 1 && hidden > 0
+            const opensRest = index === THUMBNAILS - 1 && hidden > 0
             return (
               <li key={image.src} className={index >= 4 ? 'hidden sm:block' : ''}>
                 <button
                   type="button"
-                  onClick={() => (isMoreTile ? setLightbox(index) : setActive(index))}
-                  aria-label={isMoreTile ? `View all ${images.length} images` : `Show image ${index + 1}: ${image.alt}`}
+                  onClick={() => (opensRest ? setLightbox(index) : setActive(index))}
+                  aria-label={opensRest ? `View all ${images.length} images` : `Show image ${index + 1}: ${image.alt}`}
                   aria-current={index === active ? 'true' : undefined}
-                  className={`relative block aspect-[16/9] w-full overflow-hidden rounded border transition ${index === active ? 'border-accent-500 opacity-100' : 'border-ink-700 opacity-60 hover:opacity-100'}`}
+                  className={`relative block aspect-[16/9] w-full overflow-hidden border-2 transition ${index === active ? 'border-accent-500 opacity-100' : 'border-ink-700 opacity-60 hover:opacity-100'}`}
                 >
-                  <img src={image.src} srcSet={image.srcSet} sizes="160px" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                  {isMoreTile ? (
-                    <span className="absolute inset-0 flex items-center justify-center bg-ink-950/70 text-sm font-semibold text-white">+{hidden + 1}</span>
+                  <img
+                    src={image.src}
+                    srcSet={image.srcSet}
+                    sizes="160px"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                  {opensRest ? (
+                    <span className="absolute inset-0 flex items-center justify-center bg-ink-950/70 text-sm font-semibold text-white">
+                      +{hidden + 1}
+                    </span>
                   ) : null}
                 </button>
               </li>
@@ -90,11 +90,16 @@ export function ProductGallery({ product }: { product: Product }) {
       ) : null}
       {images.length > 4 ? (
         <button type="button" onClick={() => setLightbox(0)} className="mt-3 text-sm font-medium text-accent-400 hover:text-accent-300 sm:hidden">
-          View all {images.length} images
+          {'View all '}
+          {images.length}
+          {' images'}
         </button>
       ) : null}
-
       <Lightbox images={images} index={lightbox} onClose={closeLightbox} onNavigate={setLightbox} />
+    </div>
+  ) : (
+    <div className="aspect-[16/9] overflow-hidden rounded-lg border border-ink-700">
+      <ImageFallback label={product.name} />
     </div>
   )
 }

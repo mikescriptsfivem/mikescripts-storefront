@@ -1,56 +1,90 @@
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router'
 import { site } from '../../config/site'
-import { LinkButton } from '../ui/Button'
-import { Container, Eyebrow } from '../ui/layout'
-import { ArrowRightIcon, DiscordIcon } from '../ui/icons'
+import { worksOnFramework } from '../../lib/catalog'
+import { frameworkLabel } from '../../lib/frameworks'
+import { useCatalog } from '../../state/catalog-context'
+import { useServer } from '../../state/server-context'
+import { FrameworkPicker } from '../product/Framework'
+import { Container } from '../ui/layout'
 import { Picture } from '../ui/Picture'
-import { FeaturedRotator } from './FeaturedRotator'
+
+/** Position in the entrance animation (see .hero-line and .hero-panel in index.css). */
+const order = (index: number) => ({ '--i': index }) as CSSProperties
 
 export function Hero() {
-  const { hero, links } = site
+  const { hero, departments } = site
+  const { framework } = useServer()
+  const { catalog } = useCatalog()
+  const rated = catalog?.products.filter((item) => item.content?.worksOn) ?? []
+  const fitting = framework ? rated.filter((item) => worksOnFramework(item, framework)).length : 0
   return (
-    <section className="relative isolate flex min-h-[720px] items-center overflow-hidden border-b border-white/5 bg-ink-950 lg:min-h-[760px]">
-      <div className="absolute inset-0 -z-20">
-        <Picture id={hero.image} priority sizes="100vw" className="h-full w-full object-cover object-[70%_center]" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10"
-        style={{
-          background: [
-            'linear-gradient(90deg, rgba(8,9,11,0.94) 0%, rgba(8,9,11,0.78) 38%, rgba(8,9,11,0.45) 68%, rgba(8,9,11,0.72) 100%)',
-            'linear-gradient(0deg, rgba(8,9,11,0.96) 0%, rgba(8,9,11,0.28) 42%, rgba(8,9,11,0.55) 100%)',
-            'radial-gradient(ellipse 60% 50% at 75% 40%, rgba(249,115,22,0.12), transparent 70%)',
-          ].join(', '),
-        }}
-      />
-
-      <Container className="grid items-center gap-8 pb-14 pt-40 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)] lg:gap-10 lg:pb-16 lg:pt-44">
-        <div className="max-w-xl animate-fade-up">
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 className="mt-3 whitespace-pre-line font-display text-[clamp(2.25rem,6.2vw,3.625rem)] font-bold uppercase leading-[0.98] tracking-[0.02em] text-white">
-            {hero.headline}
+    <section className="overflow-hidden bg-black">
+      <Container className="grid grid-cols-1 items-end gap-x-16 gap-y-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:pb-14">
+        <div>
+          <h1 className="font-display text-[clamp(3.75rem,9vw,8.25rem)] !leading-[0.84] text-white">
+            {hero.headline.split('\n').map((item, index) => (
+              <span key={item} className="hero-line" style={order(index)}>
+                <span>{item} </span>
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-[42ch] text-base leading-relaxed text-mist-300">{hero.text}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <LinkButton to="/scripts" size="lg">
-              Explore Scripts
-              <ArrowRightIcon size={18} />
-            </LinkButton>
-            {links.discord ? (
-              <LinkButton to={links.discord} variant="secondary" size="lg">
-                <DiscordIcon size={18} />
-                Join Discord
-                <span className="sr-only">(opens in a new tab)</span>
-              </LinkButton>
-            ) : (
-              <LinkButton to="/showcase" variant="secondary" size="lg">
-                View Showcase
-              </LinkButton>
-            )}
-          </div>
+          <p className="mt-8 max-w-[44ch] text-lg leading-relaxed text-mist-200">{hero.text}</p>
         </div>
-        <FeaturedRotator />
+        <div>
+          <FrameworkPicker label="What does your server run?" size="lg" />
+          <p className="mt-4 min-h-6 text-[15px] text-mist-200" aria-live="polite">
+            {framework && rated.length > 0 ? (
+              <>
+                {fitting}
+                {' of '}
+                {rated.length}
+                {' products work '}
+                {framework === 'standalone' ? 'without a framework' : `on ${frameworkLabel(framework)}`}.{' '}
+                <a href="#shop" className="font-semibold text-accent-300 underline underline-offset-4 hover:text-white">
+                  See them
+                </a>
+              </>
+            ) : (
+              'Pick one and every product tells you if it fits.'
+            )}
+          </p>
+        </div>
       </Container>
+      <nav aria-label="Shop by department" className="overflow-hidden">
+        <ul className="grid grid-cols-2 gap-1 md:-mx-[4vw] md:flex md:gap-0">
+          {departments.map((item, index) => (
+            <li
+              key={item.category}
+              style={order(index)}
+              className="hero-panel group relative h-52 sm:h-64 md:-mx-[2.6vw] md:h-[min(56vh,520px)] md:flex-1"
+            >
+              <Link
+                to={`/scripts?category=${item.category}`}
+                className="absolute inset-0 block overflow-hidden bg-ink-850 focus-visible:outline-none md:[clip-path:polygon(24%_0,100%_0,76%_100%,0_100%)]"
+              >
+                <Picture
+                  id={item.image}
+                  alt=""
+                  priority
+                  sizes="(min-width: 768px) 34vw, 50vw"
+                  style={{
+                    objectPosition: item.position,
+                  }}
+                  className="h-full w-full object-cover brightness-110 transition duration-500 group-focus-within:scale-105 group-focus-within:brightness-150 group-hover:scale-105 group-hover:brightness-150"
+                />
+                <span aria-hidden="true" className="hero-beacon absolute inset-0" />
+                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
+                <span
+                  className={`absolute bottom-4 left-4 whitespace-pre-line font-display text-3xl text-white decoration-accent-400 decoration-4 underline-offset-8 group-focus-within:underline group-hover:underline sm:text-4xl md:bottom-7 lg:text-5xl ${index === 0 ? 'md:left-[24%]' : 'md:left-[15%]'}`}
+                >
+                  {item.title}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   )
 }

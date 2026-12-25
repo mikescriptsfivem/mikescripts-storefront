@@ -23,12 +23,11 @@ interface GalleryGroup {
 function Gallery({ group }: { group: GalleryGroup }) {
   const [open, setOpen] = useState<number | null>(null)
   const close = useCallback(() => setOpen(null), [])
-
   return (
-    <section id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-36 border-t border-ink-700 py-16 first:border-t-0 sm:py-20">
+    <section id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24 border-t border-ink-700 py-16 first:border-t-0 sm:py-20">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <h2 id={`${group.id}-heading`} className="font-display text-4xl font-semibold uppercase tracking-wide text-white sm:text-5xl">
+          <h2 id={`${group.id}-heading`} className="font-display text-4xl text-white sm:text-5xl">
             {group.title}
           </h2>
           {group.subtitle ? <p className="mt-3 text-mist-400">{group.subtitle}</p> : null}
@@ -40,7 +39,6 @@ function Gallery({ group }: { group: GalleryGroup }) {
           </LinkButton>
         ) : null}
       </div>
-
       <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {group.images.map((image, index) => (
           <li key={image.src} className={index === 0 ? 'col-span-2 row-span-2' : ''}>
@@ -89,7 +87,12 @@ export default function ShowcasePage() {
       }))
 
     // Every other live product, with its own Tebex images.
-    const covered = new Set(local.filter((group) => !group.included).map((group) => group.product?.ident).filter(Boolean))
+    const covered = new Set(
+      local
+        .filter((group) => !group.included)
+        .map((group) => group.product?.ident)
+        .filter(Boolean),
+    )
     const fromStore: GalleryGroup[] = (catalog?.products ?? [])
       .filter((product) => !covered.has(product.ident))
       .map((product) => {
@@ -112,13 +115,16 @@ export default function ShowcasePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Showcase"
         title="Built in detail"
         description="Renders and screenshots of MikeScripts releases. Select any image to view it full screen."
         footer={
           <nav aria-label="Showcase sections" className="flex flex-wrap gap-2">
             {groups.map((group) => (
-              <a key={group.id} href={`#${group.id}`} className="rounded-md border border-ink-600 px-3 py-1.5 text-sm text-mist-300 transition-colors hover:border-mist-400 hover:text-white">
+              <a
+                key={group.id}
+                href={`#${group.id}`}
+                className="rounded-md border border-ink-600 px-3 py-1.5 text-sm text-mist-300 transition-colors hover:border-mist-400 hover:text-white"
+              >
                 {group.title}
               </a>
             ))}

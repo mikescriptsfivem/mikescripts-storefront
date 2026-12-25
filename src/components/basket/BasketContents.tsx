@@ -19,7 +19,7 @@ export function BasketItems({ onNavigate }: { onNavigate?: () => void }) {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center px-6 py-16 text-center">
-        <p className="font-display text-2xl font-semibold uppercase tracking-wide text-white">Your basket is empty</p>
+        <p className="font-display text-2xl text-white">Your basket is empty</p>
         <p className="mt-2 max-w-xs text-sm text-mist-400">Browse the catalogue and add a script to get started.</p>
         <LinkButton to="/scripts" className="mt-6">
           Browse scripts

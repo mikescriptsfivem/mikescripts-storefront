@@ -29,8 +29,3 @@ export function youtubeId(url: string | null | undefined): string | null {
     return null
   }
 }
-
-/** Official Tebex package page, used when a package needs input this site cannot collect. */
-export function tebexPackageUrl(storeUrl: string, packageId: number): string {
-  return `${storeUrl.replace(/\/+$/, '')}/package/${packageId}`
-}

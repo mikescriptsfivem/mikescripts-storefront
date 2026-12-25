@@ -1,25 +1,26 @@
 import { site } from '../../config/site'
-import { Container, SectionHeading } from '../ui/layout'
+import { Container } from '../ui/layout'
+import { Picture } from '../ui/Picture'
+import { Quote } from '../ui/Quote'
 
-/** Genuine customer reviews from site.reviews. Renders nothing until reviews are configured. */
 export function Reviews() {
-  if (site.reviews.length === 0) return null
-  return (
-    <section aria-labelledby="reviews-heading" className="py-24 sm:py-32">
-      <Container>
-        <SectionHeading id="reviews-heading" eyebrow="Reviews" title="From server owners" />
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {site.reviews.map((review) => (
-            <li key={`${review.author}-${review.text.slice(0, 24)}`} className="flex flex-col rounded-lg border border-ink-700 bg-ink-900 p-6">
-              <blockquote className="flex-1 text-[15px] leading-relaxed text-mist-300">“{review.text}”</blockquote>
-              <p className="mt-6 text-sm font-semibold text-white">{review.author}</p>
-              {review.product || review.source ? (
-                <p className="mt-1 text-xs text-mist-500">{[review.product, review.source].filter(Boolean).join(' · ')}</p>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+  const [first, ...others] = site.reviews
+  return first ? (
+    <section aria-label="What server owners say" className="relative isolate overflow-hidden bg-black">
+      <Picture id="store/wrecker" alt="" sizes="100vw" className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_center]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
+      <Container className="py-24 sm:py-32">
+        <div className="max-w-4xl">
+          <Quote review={first} large />
+        </div>
+        {others.length > 0 ? (
+          <div className="mt-16 grid grid-cols-1 gap-x-12 gap-y-10 border-t-4 border-accent-400 pt-10 md:grid-cols-3">
+            {others.map((review) => (
+              <Quote key={review.quote} review={review} />
+            ))}
+          </div>
+        ) : null}
       </Container>
     </section>
-  )
+  ) : null
 }

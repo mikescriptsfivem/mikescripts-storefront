@@ -4,11 +4,10 @@ import { AuthChooser, BasketDrawer, BasketToaster } from '../basket/BasketOverla
 import { Spinner } from '../ui/icons'
 import { Footer } from './Footer'
 import { Header } from './Header'
-import { RecentCustomers } from './RecentCustomers'
 
 function PageLoader() {
   return (
-    <div role="status" className="flex min-h-[70vh] items-center justify-center pt-20 text-mist-500">
+    <div role="status" className="flex min-h-[70vh] items-center justify-center text-mist-500">
       <Spinner size={28} />
       <span className="sr-only">Loading page…</span>
     </div>
@@ -28,7 +27,6 @@ export function Layout() {
       <BasketDrawer />
       <AuthChooser />
       <BasketToaster />
-      <RecentCustomers />
       <ScrollRestoration />
     </div>
   )
