@@ -69,6 +69,7 @@ export interface ProductContent {
 export const productContent: ProductContent[] = [
   {
     key: 'ms-flightsim',
+    heroImage: 'studio/flightsim',
     worksOn: FRAMEWORK_ONLY,
     editable: [
       'Aircraft list, prices, rent terms, locations, jobs and fees',
@@ -168,6 +169,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms8000',
+    heroImage: 'studio/ms8000',
     worksOn: EVERYTHING,
     editable: ['Everything in `config.lua`'],
     tebex: {
@@ -178,7 +180,6 @@ export const productContent: ProductContent[] = [
     kind: 'Walk-in business jet',
     tagline: 'A full-size private jet you can actually walk through, even in the air.',
     summary: 'Ultra-long-range luxury business jet with a fully walkable cabin, seven liveries and a printed glass cockpit. Standalone.',
-    heroImage: 'ms8000/studio-hero',
     gallery: [
       'ms8000/studio-hero',
       'ms8000/night-ramp',
@@ -250,6 +251,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms-hwywrk',
+    heroImage: 'studio/hwywrk',
     worksOn: EVERYTHING,
     editable: [
       'Keys, speeds, cable lengths, lights, sounds and permissions',
@@ -271,7 +273,6 @@ export const productContent: ProductContent[] = [
       'Outriggers that lift the truck off its wheels, and are needed before a heavy lift',
       'Amber lightbar, beacons, work lights and scene lights, with no siren',
     ],
-    heroImage: 'store/wrecker',
     requirements: {
       required: ['FiveM server with OneSync'],
       optional: ['ESX, QBCore or Qbox (only for job permissions)'],
@@ -280,6 +281,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms-rollback',
+    heroImage: 'studio/rollback',
     worksOn: EVERYTHING,
     editable: [
       'Keys, bed and winch speeds, tilt and slide limits',
@@ -324,7 +326,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms145',
-    heroImage: 'ms145/flying',
+    heroImage: 'studio/ms145',
     worksOn: EVERYTHING,
     editable: [
       'Main, camera, mount and street name settings',
@@ -337,18 +339,7 @@ export const productContent: ProductContent[] = [
     kind: 'Police helicopter',
     tagline: 'One flies, one works the camera, two go down the ropes.',
     summary: 'A police helicopter your crew works together: a nose camera that locks on, a searchlight that follows it, and rappel from both side doors.',
-    gallery: [
-      'ms145/flying',
-      'ms145/camera-day',
-      'ms145/camera-night',
-      'ms145/camera-thermal',
-      'ms145/rappel',
-      'ms145/nose-camera',
-      'ms145/tactical',
-      'ms145/rescue',
-      'ms145/cockpit',
-      'ms145/helipad',
-    ],
+    gallery: ['ms145/helipad'],
     highlights: [
       'Nose camera with normal, night and thermal vision',
       'Locks onto a vehicle, a person or a point on the ground and follows it',
@@ -366,7 +357,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms-helipol',
-    heroImage: 'store/police-heli',
+    heroImage: 'studio/helipol',
     worksOn: EVERYTHING,
     editable: ['Every setting in `config.lua`, each one commented', 'Keys: each player can rebind them'],
     tebex: {
@@ -391,6 +382,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms-fire',
+    heroImage: 'studio/fire',
     worksOn: FRAMEWORK_ONLY,
     editable: ['Config, framework bridge and interface files', 'Firefighter job names', 'Language (English and French included)'],
     tebex: {
@@ -415,7 +407,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms-atc-tower',
-    heroImage: 'store/tower-night',
+    heroImage: 'studio/atc',
     worksOn: EVERYTHING,
     editable: ['The lift stops, in `config.lua`'],
     tebex: {
@@ -438,6 +430,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'ms-balloon',
+    heroImage: 'studio/balloon',
     worksOn: EVERYTHING,
     tebex: {
       ident: 'pkg_3248219_7703463',
@@ -469,6 +462,7 @@ export const productContent: ProductContent[] = [
   },
   {
     key: 'subscription',
+    heroImage: 'studio/subscription',
     tebex: {
       ident: 'pkg_3248219_7472845',
     },

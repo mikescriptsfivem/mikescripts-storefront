@@ -9,7 +9,7 @@ import { Lightbox, type LightboxImage } from '../ui/Lightbox'
 /** Thumbnails shown under the main image; the last one opens the rest in the lightbox. */
 const THUMBNAILS = 6
 
-/** Tebex images first (package image, then media), followed by local screenshots from products.ts. */
+/** Studio picture (or the Tebex package image) first, then Tebex media, then local screenshots from products.ts. */
 function galleryImages(product: Product): LightboxImage[] {
   const seen = new Set<string>()
   const images: LightboxImage[] = []
@@ -18,7 +18,12 @@ function galleryImages(product: Product): LightboxImage[] {
     seen.add(image.src)
     images.push(image)
   }
-  if (product.image) add({ src: product.image, alt: product.name })
+  // The studio picture is also the main image on Tebex, so show our sharper local copy and skip theirs.
+  const hero = product.content?.heroImage
+  if (hero) {
+    add({ ...mediaSources(hero), alt: media[hero].alt })
+    if (product.image) seen.add(product.image)
+  } else if (product.image) add({ src: product.image, alt: product.name })
   for (const item of product.media) {
     if (item.type === 'image') add({ src: item.url, alt: `${product.name} screenshot` })
   }

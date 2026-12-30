@@ -24,7 +24,23 @@ const render = (alt: string, widths: readonly number[] = GALLERY): MediaAsset =>
 
 const store = (alt: string): MediaAsset => ({ alt, widths: [1280], width: 1280, height: 720 })
 
+/** In-game photo set in the shared MikeScripts studio: same room, same light, no text. One per product. */
+const studio = (alt: string): MediaAsset => ({ alt, widths: GALLERY, width: 1920, height: 1080 })
+
 export const media = {
+  // Product pictures (docs/ASSETS.md, "Studio set")
+  'studio/ms145': studio('MS145 police helicopter in the studio'),
+  'studio/helipol': studio('Officer rappelling from a police helicopter'),
+  'studio/fire': studio('Firefighter with a clipboard beside a fire alarm panel, pull station, strobe and extinguisher'),
+  'studio/hwywrk': studio('MS HwyWrk rotator wrecker in the studio'),
+  'studio/rollback': studio('MS Rollback tow truck with its bed lowered to the ground'),
+  'studio/atc': studio('LSIA control tower shown as a model on a stand'),
+  'studio/flightsim': studio('Two pilots in front of a small plane'),
+  'studio/ms8000': studio('MS8000 business jet in the studio'),
+  'studio/balloon': studio('Red and white hot air balloon in the studio'),
+  'studio/subscription': studio('Wrecker, business jet, police helicopter and balloon together'),
+  'studio/ms320': studio('MS320 airliner in the MikeScripts livery'),
+
   // Homepage panels and spotlight (in-game stills)
   'store/police-heli': store('MS Helipol police helicopter with its spotlight on'),
   'store/wrecker': store('MS HwyWrk rotator wrecker at work'),

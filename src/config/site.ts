@@ -121,7 +121,7 @@ Haul it.`,
   comingSoon: {
     title: 'MS320',
     text: 'A walk-in airliner with opening doors, a full cabin and a working flight deck. It is still being tested, so there is no date or price yet.',
-    image: 'ms320/nose',
+    image: 'studio/ms320',
   } as ComingSoon | null,
   subscription: {
     productKey: 'subscription',
