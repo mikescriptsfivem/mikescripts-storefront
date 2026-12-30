@@ -113,7 +113,7 @@ Haul it.`,
   subscription: {
     productKey: 'subscription',
     slug: 'all-scripts-subscription',
-    includes: ['ms-flightsim', 'ms-hwywrk', 'ms8000', 'ms-fire', 'ms-helipol', 'ms-atc-tower', 'ms-balloon'],
+    includes: ['ms-flightsim', 'ms-hwywrk', 'ms8000', 'ms-fire', 'ms-helipol', 'ms-rollback', 'ms-atc-tower', 'ms-balloon'],
     period: 'month',
   },
   /** Storefront categories by product key. Anything not listed goes under "Other scripts"; empty groups are hidden. */
