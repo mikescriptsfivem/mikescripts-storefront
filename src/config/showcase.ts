@@ -19,6 +19,31 @@ export interface ShowcaseGroup {
 
 export const showcase: ShowcaseGroup[] = [
   {
+    id: 'ms320',
+    title: 'MS320',
+    subtitle: 'Coming soon. A walk-in airliner, still in testing. Every picture was taken in game.',
+    images: ['ms320/nose', 'ms320/taxiway', 'ms320/engine', 'ms320/door', 'ms320/cabin', 'ms320/flying'],
+  },
+  {
+    id: 'ms145',
+    title: 'MS145 Police Helicopter',
+    subtitle: 'A police helicopter your crew works together. Every picture was taken in game.',
+    productKey: 'ms145',
+    onlyWhenLive: true,
+    images: [
+      'ms145/flying',
+      'ms145/helipad',
+      'ms145/nose-camera',
+      'ms145/camera-day',
+      'ms145/camera-night',
+      'ms145/camera-thermal',
+      'ms145/rappel',
+      'ms145/tactical',
+      'ms145/rescue',
+      'ms145/cockpit',
+    ],
+  },
+  {
     id: 'ms8000',
     title: 'MS8000',
     subtitle: 'Ultra-long-range luxury business jet with a fully walkable cabin.',

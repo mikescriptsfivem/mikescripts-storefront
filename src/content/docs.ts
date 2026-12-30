@@ -462,6 +462,62 @@ add_ace group.admin ms8000.test allow`,
     ],
   },
   {
+    id: 'ms145',
+    title: 'MS145 Police Helicopter',
+    summary: 'Police helicopter with camera, searchlight and rappel. OneSync, no framework required.',
+    productKey: 'ms145',
+    sections: [
+      {
+        heading: 'Requirements',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'A FiveM server with OneSync enabled, on GTA V Legacy',
+              'ESX, QBCore and Qbox are found automatically. Without a framework, access is given through an ACE permission.',
+              'Optional: `ox_lib` for a nicer menu',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Installation',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Put the `sqh145` folder in your `resources` folder. Do not rename it.',
+              'Add `ensure sqh145` to your `server.cfg`, after your framework.',
+              'Restart the whole server.',
+              'Spawn `sqh145` from your garage or admin menu.',
+            ],
+          },
+          { type: 'code', label: 'server.cfg', code: 'ensure sqh145' },
+        ],
+      },
+      {
+        heading: 'Controls',
+        blocks: [
+          {
+            type: 'table',
+            head: ['Key', 'Action'],
+            rows: [
+              ['Hold E', 'Open / close the camera'],
+              ['Tap E', 'Normal, night or thermal vision'],
+              ['L', 'Searchlight'],
+              ['Q', 'Rappel'],
+              ['W / S', 'Down / up the rope'],
+              ['G', 'Pull the ropes in'],
+              ['F10', 'Crew panel'],
+            ],
+          },
+          { type: 'p', text: 'Players can rebind the keys. `/ms145` opens the menu for setups, doors, hover hold and service.' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'ms-helipol',
     title: 'MS Helipol',
     summary: 'Police helicopter camera, target lock, spotlight and rappel for ESX, QBCore, Qbox or standalone.',

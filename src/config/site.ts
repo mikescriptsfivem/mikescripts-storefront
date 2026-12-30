@@ -43,6 +43,13 @@ export interface Department {
   position: string
 }
 
+/** The next release, shown on the homepage before it is on Tebex. */
+export interface ComingSoon {
+  title: string
+  text: string
+  image: MediaId
+}
+
 /** Only add genuine reviews you have permission to publish. */
 export interface Review {
   quote: string
@@ -110,10 +117,16 @@ to do.`,
 Strap it.
 Haul it.`,
   },
+  /** Homepage section for work that is not on Tebex yet. Set to null to hide it. */
+  comingSoon: {
+    title: 'MS320',
+    text: 'A walk-in airliner with opening doors, a full cabin and a working flight deck. It is still being tested, so there is no date or price yet.',
+    image: 'ms320/nose',
+  } as ComingSoon | null,
   subscription: {
     productKey: 'subscription',
     slug: 'all-scripts-subscription',
-    includes: ['ms-flightsim', 'ms-hwywrk', 'ms8000', 'ms-fire', 'ms-helipol', 'ms-rollback', 'ms-atc-tower', 'ms-balloon'],
+    includes: ['ms-flightsim', 'ms-hwywrk', 'ms8000', 'ms-fire', 'ms-helipol', 'ms145', 'ms-rollback', 'ms-atc-tower', 'ms-balloon'],
     period: 'month',
   },
   /** Storefront categories by product key. Anything not listed goes under "Other scripts"; empty groups are hidden. */
@@ -121,7 +134,7 @@ Haul it.`,
     {
       name: 'Police & Emergency',
       slug: 'police-emergency',
-      products: ['ms-helipol', 'ms-fire'],
+      products: ['ms145', 'ms-helipol', 'ms-fire'],
     },
     {
       name: 'Vehicles & Towing',

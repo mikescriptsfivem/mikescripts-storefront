@@ -1,4 +1,5 @@
 import { AfterCheckout } from '../components/home/AfterCheckout'
+import { ComingSoon } from '../components/home/ComingSoon'
 import { FaqList } from '../components/home/Faq'
 import { Hero } from '../components/home/Hero'
 import { PromiseBar } from '../components/home/PromiseBar'
@@ -18,6 +19,7 @@ export default function HomePage() {
       <PromiseBar />
       <Spotlight />
       <Shop />
+      <ComingSoon />
       <SubscriptionBand />
       <AfterCheckout />
       <Reviews />

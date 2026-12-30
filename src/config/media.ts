@@ -89,6 +89,26 @@ export const media = {
   'mse/bc25': render('MS-E BC-25 baggage cart'),
   'mse/pd20': render('MS-E PD-20 pallet dolly'),
   'mse/tb20': render('MS-E TB-20 towbar'),
+
+  // MS145 police helicopter (in-game stills and frames)
+  'ms145/flying': render('MS145 police helicopter flying over the city'),
+  'ms145/helipad': render('MS145 police helicopter parked on a rooftop helipad'),
+  'ms145/nose-camera': render('Close-up of the MS145 camera ball and searchlight'),
+  'ms145/tactical': render('MS145 with rope bars fitted and a tactical officer beside it'),
+  'ms145/cockpit': render('MS145 cockpit with its screens on'),
+  'ms145/rescue': render('MS145 with the rescue hoist fitted'),
+  'ms145/camera-day': render('MS145 camera view locked onto a red car, normal vision'),
+  'ms145/camera-night': render('MS145 camera view following the car in night vision'),
+  'ms145/camera-thermal': render('MS145 camera view following the car in thermal'),
+  'ms145/rappel': render('Officer stepping out of the MS145 to rappel'),
+
+  // MS320 (in-game stills, not released yet)
+  'ms320/nose': render('MS320 airliner in the MikeScripts livery, seen from the nose', HERO),
+  'ms320/taxiway': render('MS320 airliner on a taxiway at LSIA'),
+  'ms320/engine': render('Close-up of an MS320 engine and wing'),
+  'ms320/door': render('MS320 with its front door open'),
+  'ms320/cabin': render('MS320 passenger cabin looking aft'),
+  'ms320/flying': render('MS320 airliner climbing over the sea'),
 } satisfies Record<string, MediaAsset>
 
 export type MediaId = keyof typeof media
