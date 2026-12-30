@@ -35,7 +35,7 @@ export const media = {
   'studio/hwywrk': studio('MS HwyWrk rotator wrecker in the studio'),
   'studio/rollback': studio('MS Rollback tow truck with its bed lowered to the ground'),
   'studio/atc': studio('LSIA control tower shown as a model on a stand'),
-  'studio/flightsim': studio('Pilot tablet with an airport diagram, a mission card and a glass cockpit display in front of a pilot and his plane'),
+  'studio/flightsim': studio('Small plane with a pilot tablet showing an airport diagram and a glass cockpit display'),
   'studio/ms8000': studio('MS8000 business jet in the studio'),
   'studio/balloon': studio('Red and white hot air balloon in the studio'),
   'studio/gamepad': studio('MikeScript Gamepad app on a monitor in the studio'),
