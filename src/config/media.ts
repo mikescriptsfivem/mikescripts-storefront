@@ -38,6 +38,7 @@ export const media = {
   'studio/flightsim': studio('Two pilots in front of a small plane'),
   'studio/ms8000': studio('MS8000 business jet in the studio'),
   'studio/balloon': studio('Red and white hot air balloon in the studio'),
+  'studio/gamepad': studio('MikeScript Gamepad app on a monitor in the studio'),
   'studio/subscription': studio('Wrecker, business jet, police helicopter and balloon together'),
   'studio/ms320': studio('MS320 airliner in the MikeScripts livery'),
 

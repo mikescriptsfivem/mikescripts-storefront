@@ -328,6 +328,59 @@ add_ace group.admin ms8000.test allow`,
     ],
   },
   {
+    id: 'ms-gamepad',
+    title: 'MikeScript Gamepad',
+    summary: 'Free Windows app: use a joystick, HOTAS or pedals in FiveM.',
+    productKey: 'ms-gamepad',
+    sections: [
+      {
+        heading: 'Requirements',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Windows 10 or 11.',
+              'A joystick, HOTAS, throttle or pedals. Ready profiles: T.Flight Hotas One, T.16000M and Logitech Extreme 3D Pro.',
+              'Nothing goes on the server. Each player installs it on their own PC.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Installation',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Download the zip from your Tebex order and unzip the whole folder.',
+              'Run `Install.bat` once. It sets up Python, the ViGEmBus driver and two packages.',
+              'Plug in your stick and open `MikeScript-Gamepad.bat`.',
+              'Press **Start guided setup** and follow the steps.',
+              'Press **Start bridge** and play.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Prefer an .exe without Python? Install the [ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases), then get the app from the [latest release](https://github.com/mikescriptsfivem/MikeScripts-GamePad/releases/latest). Windows may warn about an unknown publisher because the app is not code-signed.',
+          },
+        ],
+      },
+      {
+        heading: 'Tips',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'T.Flight Hotas One: unlock the twist and use 5/8-axis mode, so the rocker, twist and pedals stay separate.',
+              'If small movements do nothing in game, open Tune and press **Find the game’s deadzone**.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'ms-rollback',
     title: 'MS Rollback Tow Truck',
     summary: 'Tilt and slide flatbed tow truck. OneSync, no framework required.',

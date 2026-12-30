@@ -461,6 +461,32 @@ export const productContent: ProductContent[] = [
     docsGuide: 'ms-vdgs',
   },
   {
+    key: 'ms-gamepad',
+    heroImage: 'studio/gamepad',
+    editable: ['Every button, axis and curve, saved as your own profiles', 'The full source code (MIT licence)'],
+    tebex: {
+      ident: 'pkg_3248219_7930175',
+    },
+    slug: 'mikescript-gamepad',
+    shortName: 'MikeScript Gamepad',
+    kind: 'Joystick app for players',
+    tagline: 'Fly and drive in FiveM with a real joystick or HOTAS. Free.',
+    summary: 'A free Windows app that shows your stick, throttle and pedals to the game as an Xbox controller. For players, nothing to install on a server.',
+    highlights: [
+      'Skips the part of the stick GTA V ignores, so aircraft react to small movements',
+      'Proportional rudder from your twist or pedals',
+      'Guided setup that measures your own stick in about 30 seconds',
+      'Click-to-map, with several devices on one virtual controller',
+      'Curve editor with a live dot',
+      'Lets go of every control if a stick is unplugged',
+    ],
+    requirements: {
+      required: ['Windows 10 or 11', 'ViGEmBus driver (Install.bat sets it up)'],
+    },
+    docsGuide: 'ms-gamepad',
+    changelog: [{ version: '1.0.0', date: 'December 2026', notes: ['First full release.'] }],
+  },
+  {
     key: 'subscription',
     heroImage: 'studio/subscription',
     tebex: {

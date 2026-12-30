@@ -152,6 +152,11 @@ Haul it.`,
       products: ['ms-flightsim', 'ms8000', 'ms-vdgs', 'ms-balloon'],
     },
     {
+      name: 'Apps for Players',
+      slug: 'apps',
+      products: ['ms-gamepad'],
+    },
+    {
       name: 'Subscription',
       slug: 'subscription',
       products: ['subscription'],
