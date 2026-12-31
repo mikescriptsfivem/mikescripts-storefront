@@ -21,8 +21,8 @@ All converted from your original renders to WebP at 800 and 1600 px wide (hero i
 | --- | --- | --- |
 | `studio/*` | 12: one picture per product in the shared MikeScripts studio, no text; used on every product card | In-game green screen stills (`ms_cinema`, pack `thumb`) placed on one studio background |
 | `ms8000/*` | 23: studio exteriors, night ramp, cabin zones, flight deck, six liveries | `Documents/MS8000/deliverables/MS8000_Release/gallery/` |
-| `ms145/*` | 10: MS145 police helicopter, camera views and rappel | In-game stills (`ms_cinema/stills/ms145_*`) and frames from the trailer recording |
-| `ms320/*` | 11: MS320 airliner, plus `trailer.mp4` (720p copy of the trailer) | In-game stills (`ms_cinema/stills/ms320_*`) |
+| `ms145/*` | 10: MS145 police helicopter, camera views and rappel, plus `trailer.mp4` (720p copy) | In-game stills (`ms_cinema/stills/ms145_*`) and frames from the trailer recording |
+| `ms320/*` | 11: MS320 airliner, plus `trailer.mp4` (720p copy) | In-game stills (`ms_cinema/stills/ms320_*`) |
 | `ms100/*` | 10: exterior, cabin, apron scenes with the MS-E fleet | `Documents/MikeScripts_Store_Renders/MS-100/` and `/Apron/` |
 | `mse/*` | 14: fleet lineups and all 11 units | `Documents/MikeScripts_Store_Renders/MS-E_Fleet/` |
 

@@ -227,6 +227,7 @@ export const productContent: ProductContent[] = [
       optional: ['MS FlightSim', 'MS-E ground vehicles (included with MS FlightSim)'],
     },
     docsGuide: 'ms320',
+    changelog: [{ version: '1.0.1', date: 'December 2026', notes: ['First public release.'] }],
   },
   {
     key: 'ms8000',
@@ -394,13 +395,16 @@ export const productContent: ProductContent[] = [
       'All languages: English, French, Spanish, German and Brazilian Portuguese',
       'Handling and vehicle files',
     ],
-    match: { name: /ms[-_ ]?145/i },
+    tebex: {
+      ident: 'pkg_3248219_7930117',
+    },
     slug: 'ms145',
     shortName: 'MS145 Police Helicopter',
     kind: 'Police helicopter',
     tagline: 'One flies, one works the camera, two go down the ropes.',
     summary: 'A police helicopter your crew works together: a nose camera that locks on, a searchlight that follows it, and rappel from both side doors.',
     gallery: ['ms145/helipad'],
+    videoFile: { file: 'media/ms145/trailer.mp4', poster: 'ms145/flying', title: 'MS145 Police Helicopter trailer' },
     highlights: [
       'Nose camera with normal, night and thermal vision',
       'Locks onto a vehicle, a person or a point on the ground and follows it',
@@ -415,6 +419,7 @@ export const productContent: ProductContent[] = [
       optional: ['ESX, QBCore or Qbox (found automatically)', 'ox_lib (nicer menu)'],
     },
     docsGuide: 'ms145',
+    changelog: [{ version: '1.4.2', date: 'December 2026', notes: ['First public release.'] }],
   },
   {
     key: 'ms-helipol',
