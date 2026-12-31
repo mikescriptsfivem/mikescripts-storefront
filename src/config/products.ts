@@ -403,9 +403,9 @@ export const productContent: ProductContent[] = [
     },
     slug: 'ms145',
     shortName: 'MS145 Police Helicopter',
-    kind: 'Police helicopter',
+    kind: 'Helicopter + camera script',
     tagline: 'One flies, one works the camera, two go down the ropes.',
-    summary: 'A police helicopter your crew works together: a nose camera that locks on, a searchlight that follows it, and rappel from both side doors.',
+    summary: 'The helicopter and its camera script in one: a nose camera that locks on, a searchlight that follows it, and rappel from both side doors.',
     gallery: ['ms145/helipad'],
     videoFile: { file: 'media/ms145/trailer.mp4', poster: 'ms145/flying', title: 'MS145 Police Helicopter trailer' },
     highlights: [
@@ -445,7 +445,7 @@ export const productContent: ProductContent[] = [
     },
     slug: 'ms-helipol',
     shortName: 'MS Helipol',
-    kind: 'Police helicopter system',
+    kind: 'Script only, for your own helicopters',
     tagline: 'Give your police an air unit that can find, follow and drop in.',
     summary: 'A stabilised camera with target lock, a spotlight everyone sees, plate reading and rappel for police helicopters.',
     highlights: [
