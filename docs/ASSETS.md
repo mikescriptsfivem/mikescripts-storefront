@@ -24,6 +24,7 @@ All converted from your original renders to WebP at 800 and 1600 px wide (hero i
 | `ms145/*` | 10: MS145 police helicopter, camera views and rappel, plus `trailer.mp4` (720p copy) | In-game stills (`ms_cinema/stills/ms145_*`) and frames from the trailer recording |
 | `ms320/*` | 11: MS320 airliner, plus `trailer.mp4` (720p copy) | In-game stills (`ms_cinema/stills/ms320_*`) |
 | `ms100/*` | 10: exterior, cabin, apron scenes with the MS-E fleet | `Documents/MikeScripts_Store_Renders/MS-100/` and `/Apron/` |
+| `store/pilot` | Homepage captain: GTA V's own pilot ped, photographed in game in front of a green screen and cut out | In-game still, Dec 31 2026 |
 | `mse/*` | 14: fleet lineups and all 11 units | `Documents/MikeScripts_Store_Renders/MS-E_Fleet/` |
 
 Package images uploaded to Tebex are loaded live from Tebex and are not stored here. A product with a `heroImage` shows that picture first on its card and page; then come its Tebex images and local gallery.

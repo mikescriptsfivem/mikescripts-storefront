@@ -54,6 +54,13 @@ export const media = {
     height: 798,
   },
 
+  'store/pilot': {
+    alt: 'Airline captain with his arms crossed',
+    file: 'media/store/pilot.webp',
+    width: 456,
+    height: 712,
+  },
+
   // MS8000 (MikeScripts release gallery)
   'ms8000/studio-hero': render('MS8000 business jet in a dark studio, white and gold livery', HERO),
   'ms8000/studio-rear': render('MS8000 from the rear quarter in the Midnight Sapphire livery'),

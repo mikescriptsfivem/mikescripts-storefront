@@ -19,7 +19,10 @@ const CLOVER = 'M0 1C-3 -3 -9 -4 -9 -8C-9 -12 -3 -13 0 -9C3 -13 9 -12 9 -8C9 -4 
 const LEAF = 'M0 -10C6 -5 7 3 0 10C-7 3 -6 -5 0 -10Z'
 const HEART = 'M0 -3C-2 -7 -9 -6 -9 0C-9 5 -3 8 0 11C3 8 9 5 9 0C9 -6 2 -7 0 -3Z'
 
-/** Light particles over the page. They never catch clicks, and stop while the tab is hidden. */
+/** Marks the part of a page the effects fall in: from the top of the page to the bottom of this element. */
+const AREA = '[data-season-area]'
+
+/** Light particles over the top part of the page. They never catch clicks, and stop while the tab is hidden. */
 export default function SeasonEffects({ effect, colors }: { effect: SeasonEffect; colors: string[] }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -66,12 +69,14 @@ export default function SeasonEffects({ effect, colors }: { effect: SeasonEffect
     }
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
-      width = window.innerWidth
-      height = window.innerHeight
+      const area = document.querySelector(AREA)?.getBoundingClientRect()
+      width = document.documentElement.clientWidth
+      height = Math.round(area ? area.bottom + window.scrollY : 420)
+      canvas.style.height = `${height}px`
       canvas.width = width * ratio
       canvas.height = height * ratio
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      const amount = Math.round(Math.min(70, width / (effect === 'snow' ? 14 : 24)))
+      const amount = Math.round(Math.min(60, width / (effect === 'snow' ? 18 : 30)))
       bits = bursts ? [] : Array.from({ length: amount }, () => born(true))
     }
     const paint = (bit: Bit) => {
@@ -164,13 +169,21 @@ export default function SeasonEffects({ effect, colors }: { effect: SeasonEffect
     }
     resize()
     start()
+    // the area grows when the fonts and the sale text arrive
+    const watch = new ResizeObserver(() => {
+      const area = document.querySelector(AREA)?.getBoundingClientRect()
+      if (area && Math.abs(area.bottom + window.scrollY - height) > 4) resize()
+    })
+    const area = document.querySelector(AREA)
+    if (area) watch.observe(area)
     window.addEventListener('resize', resize)
     document.addEventListener('visibilitychange', start)
     return () => {
       window.cancelAnimationFrame(frame)
+      watch.disconnect()
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', start)
     }
   }, [effect, colors])
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 h-full w-full" />
+  return <canvas ref={ref} aria-hidden="true" className="season-effects pointer-events-none absolute inset-x-0 top-0 z-40 w-full" />
 }

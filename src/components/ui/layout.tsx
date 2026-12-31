@@ -13,7 +13,7 @@ interface PageHeaderProps {
 /** Page header band used by inner pages. */
 export function PageHeader({ title, description, children, footer }: PageHeaderProps) {
   return (
-    <header className="bg-black pb-12 pt-12 sm:pb-14 sm:pt-16">
+    <header data-season-area className="bg-black pb-12 pt-12 sm:pb-14 sm:pt-16">
       <Container>
         {children}
         <h1 className="max-w-5xl font-display text-6xl text-white sm:text-7xl lg:text-8xl">{title}</h1>

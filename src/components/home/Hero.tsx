@@ -20,6 +20,7 @@ export function Hero() {
   const fitting = framework ? rated.filter((item) => worksOnFramework(item, framework)).length : 0
   return (
     <section className="season-glow overflow-hidden bg-black">
+      <div data-season-area>
       <Container className="grid grid-cols-1 items-end gap-x-16 gap-y-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:pb-14">
         <div>
           <h1 className="font-display text-[clamp(3.75rem,9vw,8.25rem)] !leading-[0.84] text-white">
@@ -31,7 +32,16 @@ export function Hero() {
           </h1>
           <p className="mt-8 max-w-[44ch] text-lg leading-relaxed text-mist-200">{hero.text}</p>
         </div>
-        <div>
+        <div className="flex flex-col justify-end lg:self-stretch">
+          {/* Fills the space above the buttons and stands on their top edge (label line plus its gap is 40px). */}
+          <div aria-hidden="true" className="pointer-events-none relative -mb-10 -mt-12 hidden min-h-0 flex-1 lg:block">
+            <Picture
+              id="store/pilot"
+              alt=""
+              priority
+              className="absolute bottom-0 right-0 h-full max-h-[424px] w-auto max-w-[12vw] object-contain object-right-bottom xl:max-w-[272px]"
+            />
+          </div>
           <FrameworkPicker label="What does your server run?" size="lg" />
           <p className="mt-4 min-h-6 text-[15px] text-mist-200" aria-live="polite">
             {framework && rated.length > 0 ? (
@@ -51,6 +61,7 @@ export function Hero() {
           </p>
         </div>
       </Container>
+      </div>
       <nav aria-label="Shop by department" className="overflow-hidden">
         <ul className="grid grid-cols-2 gap-1 md:-mx-[4vw] md:flex md:gap-0">
           {departments.map((item, index) => (
