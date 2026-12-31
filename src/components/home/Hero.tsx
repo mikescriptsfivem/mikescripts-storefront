@@ -19,7 +19,7 @@ export function Hero() {
   const rated = catalog?.products.filter((item) => item.content?.worksOn) ?? []
   const fitting = framework ? rated.filter((item) => worksOnFramework(item, framework)).length : 0
   return (
-    <section className="overflow-hidden bg-black">
+    <section className="season-glow overflow-hidden bg-black">
       <Container className="grid grid-cols-1 items-end gap-x-16 gap-y-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:pb-14">
         <div>
           <h1 className="font-display text-[clamp(3.75rem,9vw,8.25rem)] !leading-[0.84] text-white">

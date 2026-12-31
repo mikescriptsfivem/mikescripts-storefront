@@ -17,10 +17,13 @@ export function PriceTag({ price, type, size = 'md' }: { price: Price; type: str
         </span>
       ) : null}
       {price.discount > 0 ? (
-        <span className="rounded bg-accent-600/15 px-1.5 py-0.5 text-[11px] font-semibold text-accent-300">
+        <>
+          <s className="text-sm tabular-nums text-mist-400">{formatPrice(price.amount + price.discount, price.currency)}</s>
+          <span className="rounded bg-accent-600/15 px-1.5 py-0.5 text-[11px] font-semibold text-accent-300">
           {'Save '}
           {formatPrice(price.discount, price.currency)}
-        </span>
+          </span>
+        </>
       ) : null}
     </div>
   )

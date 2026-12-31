@@ -4,6 +4,7 @@ import { AuthChooser, BasketDrawer, BasketToaster } from '../basket/BasketOverla
 import { Spinner } from '../ui/icons'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { SeasonBar } from './SeasonBar'
 
 function PageLoader() {
   return (
@@ -18,6 +19,7 @@ export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
+      <SeasonBar />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Suspense fallback={<PageLoader />}>
           <Outlet />

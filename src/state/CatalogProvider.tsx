@@ -131,6 +131,20 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     }
   }, [error, snapshotAt, retry])
 
+  // An open page picks up a sale that starts or ends: new prices when the visitor comes back, at most every 5 minutes.
+  useEffect(() => {
+    if (!raw || error || snapshotAt) return
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && !readCache()) refreshLive()
+    }
+    const timer = window.setInterval(onVisible, CACHE_TTL_MS)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [raw, error, snapshotAt, refreshLive])
+
   const value = useMemo<CatalogContextValue>(() => {
     if (!tebexApi) {
       return { status: 'unconfigured', catalog: null, webstore: null, pages: [], error: null, snapshotAt: null, retry }

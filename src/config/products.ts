@@ -209,7 +209,7 @@ export const productContent: ProductContent[] = [
         title: 'Performance',
         items: [
           'Under 0.01 ms with no MS320 near you',
-          'About 0.4 ms for the pilot in the cockpit in flight, plus 0.07 ms for the aircraft core',
+          'About 0.4 ms for the pilot in the cockpit in flight, plus about 0.12 ms for the aircraft core',
           'Measured on our test server with the FiveM profiler and resource monitor',
         ],
       },
@@ -227,7 +227,10 @@ export const productContent: ProductContent[] = [
       optional: ['MS FlightSim', 'MS-E ground vehicles (included with MS FlightSim)'],
     },
     docsGuide: 'ms320',
-    changelog: [{ version: '1.0.1', date: 'December 2026', notes: ['First public release.'] }],
+    changelog: [
+      { version: '1.0.2', date: 'December 2026', notes: ['Less script time during power-up and on the ground: screens and sounds update only when something changes.'] },
+      { version: '1.0.1', date: 'December 2026', notes: ['First public release.'] },
+    ],
   },
   {
     key: 'ms8000',
@@ -419,7 +422,18 @@ export const productContent: ProductContent[] = [
       optional: ['ESX, QBCore or Qbox (found automatically)', 'ox_lib (nicer menu)'],
     },
     docsGuide: 'ms145',
-    changelog: [{ version: '1.4.2', date: 'December 2026', notes: ['First public release.'] }],
+    changelog: [
+      {
+        version: '1.4.3',
+        date: 'December 2026',
+        notes: [
+          'More server-side security checks for crew actions',
+          'Memory with nobody flying down from 19.5 MB to 1.2 MB: the map lines load when someone boards',
+          'Street names keep their style the first time you open the camera',
+        ],
+      },
+      { version: '1.4.2', date: 'December 2026', notes: ['First public release.'] },
+    ],
   },
   {
     key: 'ms-helipol',

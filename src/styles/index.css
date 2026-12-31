@@ -274,6 +274,10 @@
     transform: translate(34%) rotate(3deg);
   }
 }
+/* The colour of the running season (src/config/seasons.ts); nothing outside a season. */
+.season-glow {
+  background-image: radial-gradient(70% 75% at 82% 0%, var(--season-glow, transparent), transparent);
+}
 .hero-line {
   margin-bottom: -0.12em;
   padding: 0.04em 0.12em 0.08em 0;
