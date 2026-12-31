@@ -22,8 +22,9 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { productsByKey, relatedProducts, worksOnFramework, type Product } from '../lib/catalog'
 import { truncate } from '../lib/html'
 import { enhanceDescription } from '../lib/enhance-description'
+import { mediaSources } from '../lib/media'
 import { sanitizeHtml } from '../lib/sanitize'
-import { youtubeId } from '../lib/url'
+import { publicAsset, youtubeId } from '../lib/url'
 import { useBasket } from '../state/basket-context'
 import { useCatalog } from '../state/catalog-context'
 import { useServer } from '../state/server-context'
@@ -168,6 +169,20 @@ function ProductView({ product }: { product: Product }) {
                       className="h-full w-full"
                     />
                   </div>
+                </Section>
+              ) : content?.videoFile ? (
+                <Section id="video" title="See it in use">
+                  <video
+                    controls
+                    preload="none"
+                    playsInline
+                    poster={mediaSources(content.videoFile.poster).src}
+                    aria-label={content.videoFile.title}
+                    className="aspect-video w-full rounded-sm bg-black"
+                  >
+                    <source src={publicAsset(content.videoFile.file)} type="video/mp4" />
+                  </video>
+                  {content.videoFile.note ? <p className="mt-3 text-sm leading-relaxed text-mist-400">{content.videoFile.note}</p> : null}
                 </Section>
               ) : null}
               {content?.highlights?.length ? (

@@ -199,6 +199,83 @@ ensure MS_FlightSim`,
     ],
   },
   {
+    id: 'ms320',
+    title: 'MS320',
+    summary: 'Walk-in airliner with a working flight deck. Standalone, runs on ms_aircraft_core.',
+    productKey: 'ms320',
+    sections: [
+      {
+        heading: 'Requirements',
+        blocks: [
+          {
+            type: 'list',
+            items: ['A FiveM server with OneSync enabled', '`ms_aircraft_core`, included with your purchase', 'No framework needed'],
+          },
+        ],
+      },
+      {
+        heading: 'Installation',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Put both folders in your `resources` folder: `ms_aircraft_core` and `ms320`. If you already have `ms_aircraft_core` from another MikeScripts aircraft, replace it with this one.',
+              'Start the core first in `server.cfg`. If you run MS FlightSim, start both before it.',
+              'Choose `full` or `simple` in `ms320/config.lua`.',
+              'Restart the server and spawn the aircraft with `/ms320`.',
+            ],
+          },
+          {
+            type: 'code',
+            label: 'server.cfg',
+            code: `ensure ms_aircraft_core
+ensure ms320
+add_ace group.admin ms320.spawn allow`,
+          },
+        ],
+      },
+      {
+        heading: 'Full or simple mode',
+        blocks: [
+          {
+            type: 'p',
+            text: 'In `full` mode the aircraft starts cold and dark, and the crew starts it with the switches. In `simple` mode it flies like a normal GTA plane: the doors, cabin, lights, screens and sounds stay.',
+          },
+        ],
+      },
+      {
+        heading: 'First flight',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Sit in the pilot seat and press E. The flight manual shows every panel, ticks the start-up steps off as you do them, and has a guided first start that points at each switch in turn.',
+          },
+        ],
+      },
+      {
+        heading: 'Controls',
+        blocks: [
+          {
+            type: 'table',
+            head: ['Key', 'Action'],
+            rows: [
+              ['E', 'Flight manual (can be changed)'],
+              ['Mouse, click, scroll', 'Look around, press switches, turn knobs'],
+              ['W / S', 'More / less thrust. On the ground S brakes'],
+              ['Numpad 8 / 5', 'Nose down / up'],
+              ['Numpad 4 / 6', 'Bank left / right'],
+              ['A / D', 'Rudder and nose wheel'],
+              ['G', 'Landing gear'],
+              ['V', 'Outside view'],
+              ['F', 'Sit down, leave the seat'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'ms8000',
     title: 'MS8000',
     summary: 'Ultra-long-range luxury business jet. Standalone, runs on ms_aircraft_core.',

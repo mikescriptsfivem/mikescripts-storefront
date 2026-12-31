@@ -53,6 +53,8 @@ export interface ProductContent {
   gallery?: MediaId[]
   /** YouTube video id. A video in the Tebex package media is used automatically. */
   video?: { youtubeId: string; title: string }
+  /** Video hosted with the site, used when there is no YouTube video. `file` is relative to /public. */
+  videoFile?: { file: string; poster: MediaId; title: string; note?: string }
   /** Short bullets for the featured release section. */
   highlights?: string[]
   features?: { title: string; items: string[] }[]
@@ -166,6 +168,65 @@ export const productContent: ProductContent[] = [
       },
       { title: 'VDGS docking screens', summary: 'LED screens that guide aircraft onto the LSIA and Fort Zancudo stands.', docsGuide: 'ms-vdgs' },
     ],
+  },
+  {
+    key: 'ms320',
+    heroImage: 'studio/ms320',
+    worksOn: EVERYTHING,
+    editable: [
+      'Full or simple mode',
+      'The manual key and the on-screen help',
+      'How long the APU, engine start and navigation alignment take',
+      'Ground power, and the balance of engine, cabin, alarm and voice sounds',
+      'Handling and vehicle files',
+    ],
+    tebex: {
+      ident: 'pkg_3248219_7931831',
+    },
+    slug: 'ms320',
+    shortName: 'MS320',
+    kind: 'Walk-in airliner',
+    tagline: 'Cold and dark at the gate. Two engines running a few minutes later, every step done with the real switches.',
+    summary: 'A narrow-body airliner your crew starts, flies and walks through: 201 working controls in the flight deck and a cabin with 158 seats.',
+    videoFile: {
+      file: 'media/ms320/trailer.mp4',
+      poster: 'ms320/turning',
+      title: 'MS320 trailer',
+      note: 'Filmed in game with NaturalVision Evolved, a client graphics mod. It is not included.',
+    },
+    highlights: [
+      'Working flight deck: 201 switches, knobs, levers and displays you use with the mouse',
+      'Batteries, APU, engine start, fuel, hydraulics, air, lights and warnings that work together, plus an autopilot',
+      'Two pilots share every switch and can hand the controls over in flight',
+      'Flight manual in the seat (E): pictures of the panels, start-up steps that tick themselves off and a guided first start',
+      'Walk in, walk around during the flight and sit in any of the 158 seats',
+      'Four cabin doors, three holds and several cabin light scenes',
+      'Three liveries: MikeScripts, Air Montréal and Sketchy Air',
+      'Simple mode for servers that want a normal GTA plane: get in and fly',
+    ],
+    features: [
+      {
+        title: 'Performance',
+        items: [
+          'Under 0.01 ms with no MS320 near you',
+          'About 0.4 ms for the pilot in the cockpit in flight, plus 0.07 ms for the aircraft core',
+          'Measured on our test server with the FiveM profiler and resource monitor',
+        ],
+      },
+      {
+        title: 'Good to know',
+        items: [
+          'It flies on GTA’s own flight model',
+          'Radio beacons (VOR, NDB, ILS) are not simulated',
+          'Airline traffic, a captain job and ground services with the MS320 come with the next MS FlightSim update',
+        ],
+      },
+    ],
+    requirements: {
+      required: ['FiveM server with OneSync', 'ms_aircraft_core (included with your purchase)'],
+      optional: ['MS FlightSim', 'MS-E ground vehicles (included with MS FlightSim)'],
+    },
+    docsGuide: 'ms320',
   },
   {
     key: 'ms8000',

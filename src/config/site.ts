@@ -111,22 +111,18 @@ to do.`,
   /** Large homepage section for one product. Hidden unless it is live on Tebex. */
   /** Large homepage section for one product. Hidden unless it is live on Tebex. */
   spotlight: {
-    productKey: 'ms-rollback',
-    image: 'store/rollback-loading' satisfies MediaId as MediaId,
-    headline: `Load it.
-Strap it.
-Haul it.`,
+    productKey: 'ms320',
+    image: 'ms320/turning' satisfies MediaId as MediaId,
+    headline: `Start it.
+Board it.
+Fly it.`,
   },
   /** Homepage section for work that is not on Tebex yet. Set to null to hide it. */
-  comingSoon: {
-    title: 'MS320',
-    text: 'A walk-in airliner with opening doors, a full cabin and a working flight deck. It is still being tested, so there is no date or price yet.',
-    image: 'studio/ms320',
-  } as ComingSoon | null,
+  comingSoon: null as ComingSoon | null,
   subscription: {
     productKey: 'subscription',
     slug: 'all-scripts-subscription',
-    includes: ['ms-flightsim', 'ms-hwywrk', 'ms8000', 'ms-fire', 'ms-helipol', 'ms145', 'ms-rollback', 'ms-atc-tower', 'ms-balloon'],
+    includes: ['ms-flightsim', 'ms320', 'ms-hwywrk', 'ms8000', 'ms-fire', 'ms-helipol', 'ms145', 'ms-rollback', 'ms-atc-tower', 'ms-balloon'],
     period: 'month',
   },
   /** Storefront categories by product key. Anything not listed goes under "Other scripts"; empty groups are hidden. */
@@ -149,7 +145,7 @@ Haul it.`,
     {
       name: 'Aviation',
       slug: 'aviation',
-      products: ['ms-flightsim', 'ms8000', 'ms-vdgs', 'ms-balloon'],
+      products: ['ms320', 'ms-flightsim', 'ms8000', 'ms-vdgs', 'ms-balloon'],
     },
     {
       name: 'Apps for Players',

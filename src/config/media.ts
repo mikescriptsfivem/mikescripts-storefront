@@ -126,6 +126,11 @@ export const media = {
   'ms320/door': render('MS320 with its front door open'),
   'ms320/cabin': render('MS320 passenger cabin looking aft'),
   'ms320/flying': render('MS320 airliner climbing over the sea'),
+  'ms320/cockpit': render('MS320 flight deck lined up on the runway at dusk'),
+  'ms320/flight-deck': render('MS320 captain seat with sidestick, pedals, screens and thrust levers'),
+  'ms320/turning': render('MS320 airliner banking over the sea at sunset'),
+  'ms320/air-montreal': render('MS320 airliner in the Air Montréal livery at sunset'),
+  'ms320/sketchy-air': render('MS320 airliner in the black and green Sketchy Air livery at sunset'),
 } satisfies Record<string, MediaAsset>
 
 export type MediaId = keyof typeof media
