@@ -15,6 +15,8 @@ interface Bit {
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min)
 
+const CLOVER = 'M0 1C-3 -3 -9 -4 -9 -8C-9 -12 -3 -13 0 -9C3 -13 9 -12 9 -8C9 -4 3 -3 0 1Z'
+const LEAF = 'M0 -10C6 -5 7 3 0 10C-7 3 -6 -5 0 -10Z'
 const HEART = 'M0 -3C-2 -7 -9 -6 -9 0C-9 5 -3 8 0 11C3 8 9 5 9 0C9 -6 2 -7 0 -3Z'
 
 /** Light particles over the page. They never catch clicks, and stop while the tab is hidden. */
@@ -25,6 +27,8 @@ export default function SeasonEffects({ effect, colors }: { effect: SeasonEffect
     const context = canvas?.getContext('2d')
     if (!canvas || !context) return
     const heart = new Path2D(HEART)
+    const clover = new Path2D(CLOVER)
+    const leaf = new Path2D(LEAF)
     const bursts = effect === 'fireworks'
     const rises = effect === 'embers' || effect === 'sparks' || effect === 'hearts'
     let bits: Bit[] = []
@@ -42,7 +46,7 @@ export default function SeasonEffects({ effect, colors }: { effect: SeasonEffect
         y: anywhere ? rand(0, height) : rises ? height + 20 : -20,
         vx: rand(-14, 14),
         vy: rises ? -rand(fast ? 70 : 22, fast ? 150 : 55) : rand(28, effect === 'confetti' ? 90 : 62),
-        size: effect === 'snow' ? rand(1.2, 3.6) : effect === 'hearts' ? rand(0.5, 1.15) : effect === 'petals' ? rand(4, 8) : effect === 'confetti' ? rand(4, 7)  : rand(1.6, 3.6),
+        size: effect === 'snow' ? rand(1.2, 3.6) : effect === 'hearts' ? rand(0.5, 1.15) : effect === 'clovers' ? rand(0.45, 0.95) : effect === 'leaves' ? rand(0.6, 1.2) : effect === 'petals' ? rand(4, 8) : effect === 'confetti' ? rand(4, 7)  : rand(1.6, 3.6),
         turn: rand(0, 6.28),
         spin: rand(-1.6, 1.6),
         life: 1,
@@ -96,6 +100,20 @@ export default function SeasonEffects({ effect, colors }: { effect: SeasonEffect
       if (effect === 'hearts') {
         context.scale(bit.size, bit.size)
         context.fill(heart)
+      } else if (effect === 'clovers') {
+        context.scale(bit.size, bit.size)
+        context.fillRect(-0.9, 0, 1.8, 13)
+        for (let i = 0; i < 3; i += 1) {
+          context.save()
+          context.rotate((i - 1) * 2.094)
+          context.fill(clover)
+          context.restore()
+        }
+      } else if (effect === 'leaves') {
+        // turning over as it falls
+        context.scale(bit.size * (0.35 + 0.65 * Math.abs(Math.cos(bit.turn * 1.4))), bit.size)
+        context.fill(leaf)
+        context.fillRect(-0.6, 8, 1.2, 6)
       } else if (effect === 'petals') {
         context.beginPath()
         context.ellipse(0, 0, bit.size, bit.size * 0.5, 0, 0, 6.29)

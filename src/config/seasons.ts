@@ -6,7 +6,7 @@
  *
  * Look at any season before its date: add ?season=christmas to the address.
  */
-export type SeasonEffect = 'fireworks' | 'hearts' | 'petals' | 'confetti' | 'embers' | 'snow' | 'sparks'
+export type SeasonEffect = 'fireworks' | 'hearts' | 'petals' | 'confetti' | 'embers' | 'snow' | 'sparks' | 'clovers' | 'leaves'
 
 export interface Season {
   id: string
@@ -15,6 +15,8 @@ export interface Season {
   from: SeasonDay
   /** Last day, until 23:59. */
   to: SeasonDay
+  /** Last day of the Tebex sale, when it runs longer than this look. */
+  saleEnds?: SeasonDay
   /** Bar text while Tebex has no sale. Empty: no bar, only the effect. */
   greeting: string
   /** Bar text while a Tebex sale is running. */
@@ -28,8 +30,9 @@ export interface Season {
   colors: string[]
 }
 
-/** 'MM-DD', or days from a moving holiday (easter; blackFriday = the Friday after US Thanksgiving). */
-export type SeasonDay = string | { holiday: 'easter' | 'blackFriday'; days: number }
+/** 'MM-DD', or days from a moving holiday (easter; thanksgiving = Canada's, the second Monday of October;
+ *  blackFriday = the Friday after US Thanksgiving). */
+export type SeasonDay = string | { holiday: 'easter' | 'thanksgiving' | 'blackFriday'; days: number }
 
 export const seasonTimeZone = 'America/Toronto'
 
@@ -62,6 +65,19 @@ export const seasons: Season[] = [
     colors: ['#fb7185', '#e11d48', '#fda4af'],
   },
   {
+    id: 'st-patricks',
+    name: 'St. Patrick’s Day',
+    from: '03-15',
+    to: '03-17',
+    greeting: 'Happy St. Patrick’s Day from MikeScripts',
+    sale: 'St. Patrick’s sale',
+    effect: 'clovers',
+    bar: 'linear-gradient(90deg,#04190d,#15803d 50%,#04190d)',
+    ink: '#e4ffe9',
+    glow: 'rgb(21 128 61 / 0.45)',
+    colors: ['#22c55e', '#16a34a', '#86efac', '#ffd166'],
+  },
+  {
     id: 'spring',
     name: 'Spring',
     from: { holiday: 'easter', days: -3 },
@@ -75,6 +91,48 @@ export const seasons: Season[] = [
     colors: ['#f9c6d7', '#ffe08a', '#bfe8c5'],
   },
   {
+    id: 'st-jean',
+    name: 'Saint-Jean-Baptiste',
+    from: '06-24',
+    to: '06-24',
+    saleEnds: '07-05',
+    greeting: 'Bonne Saint-Jean from MikeScripts',
+    sale: 'Summer sale',
+    effect: 'confetti',
+    bar: 'linear-gradient(90deg,#04122e,#1d4ed8 50%,#04122e)',
+    ink: '#eaf1ff',
+    glow: 'rgb(29 78 216 / 0.45)',
+    colors: ['#ffffff', '#3b82f6', '#93c5fd'],
+  },
+  {
+    id: 'canada-day',
+    name: 'Canada Day',
+    from: '07-01',
+    to: '07-01',
+    saleEnds: '07-05',
+    greeting: 'Happy Canada Day from MikeScripts',
+    sale: 'Summer sale',
+    effect: 'fireworks',
+    bar: 'linear-gradient(90deg,#2b0508,#c1121f 50%,#2b0508)',
+    ink: '#fff1f1',
+    glow: 'rgb(193 18 31 / 0.42)',
+    colors: ['#ff4d5a', '#ffffff', '#ffb3b8'],
+  },
+  {
+    id: 'independence-day',
+    name: 'Fourth of July',
+    from: '07-04',
+    to: '07-04',
+    saleEnds: '07-05',
+    greeting: 'Happy Fourth of July from MikeScripts',
+    sale: 'Summer sale',
+    effect: 'fireworks',
+    bar: 'linear-gradient(90deg,#8f1220,#1e3a8a 50%,#8f1220)',
+    ink: '#ffffff',
+    glow: 'rgb(37 64 160 / 0.45)',
+    colors: ['#ff5a67', '#ffffff', '#60a5fa'],
+  },
+  {
     id: 'summer',
     name: 'Summer',
     from: '06-24',
@@ -86,6 +144,19 @@ export const seasons: Season[] = [
     ink: '#dcf8ff',
     glow: 'rgb(14 130 160 / 0.42)',
     colors: ['#f97316', '#22d3ee', '#ffd166', '#ffffff'],
+  },
+  {
+    id: 'thanksgiving',
+    name: 'Thanksgiving',
+    from: { holiday: 'thanksgiving', days: -2 },
+    to: { holiday: 'thanksgiving', days: 0 },
+    greeting: 'Happy Thanksgiving from MikeScripts',
+    sale: 'Thanksgiving sale',
+    effect: 'leaves',
+    bar: 'linear-gradient(90deg,#1f0d04,#9a3f0c 50%,#1f0d04)',
+    ink: '#ffeeda',
+    glow: 'rgb(170 72 16 / 0.42)',
+    colors: ['#f97316', '#dc2626', '#facc15', '#b45309'],
   },
   {
     id: 'halloween',

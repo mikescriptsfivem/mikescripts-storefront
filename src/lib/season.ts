@@ -26,8 +26,16 @@ export function blackFriday(year: number): number {
   return Date.UTC(year, 10, 1 + ((4 - first + 7) % 7) + 21 + 1)
 }
 
+/** Canadian Thanksgiving, the second Monday of October, as a UTC day. */
+export function thanksgiving(year: number): number {
+  const first = new Date(Date.UTC(year, 9, 1)).getUTCDay()
+  return Date.UTC(year, 9, 1 + ((1 - first + 7) % 7) + 7)
+}
+
+const holidays = { easter, thanksgiving, blackFriday }
+
 function dayIn(year: number, day: SeasonDay): number {
-  if (typeof day !== 'string') return (day.holiday === 'easter' ? easter(year) : blackFriday(year)) + day.days * DAY
+  if (typeof day !== 'string') return holidays[day.holiday](year) + day.days * DAY
   return Date.UTC(year, Number(day.slice(0, 2)) - 1, Number(day.slice(3)))
 }
 
@@ -49,7 +57,7 @@ export function wallClock(now: Date, timeZone: string): number {
 
 export interface ActiveSeason {
   season: Season
-  /** The moment it ends. */
+  /** The moment it ends (the sale's end, when that is later). */
   endsAt: Date
 }
 
@@ -62,7 +70,10 @@ export function activeSeason(seasons: Season[], now: Date, timeZone: string): Ac
       const from = dayIn(start, season.from)
       let end = dayIn(start, season.to) + DAY
       if (end <= from) end = dayIn(start + 1, season.to) + DAY
-      if (clock >= from && clock < end) return { season, endsAt: new Date(now.getTime() + (end - clock)) }
+      if (clock >= from && clock < end) {
+        const last = season.saleEnds ? dayIn(start, season.saleEnds) + DAY : end
+        return { season, endsAt: new Date(now.getTime() + (last - clock)) }
+      }
     }
   }
   return null
